@@ -11,6 +11,7 @@ import { getProfile } from "./data/profileApi";
 import { getCurrentUser, logout, type AuthUser } from "./data/authApi";
 import { authSessionExpiredEvent } from "./data/apiClient";
 import Auth from "./Auth";
+import { getStreaks, type StreakSummary } from "./data/mealPlanApi";
 
 type Theme = "system" | "light" | "dark";
 type ResolvedTheme = Exclude<Theme, "system">;
@@ -145,10 +146,23 @@ function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onTo
 function Home({ navigate, profile, isSignedIn }: Navigation & { profile: ProfileData | null; isSignedIn: boolean }) {
   const hasProfile = isProfileComplete(profile);
   const note = !isSignedIn ? "Sign in or create an account to get started" : hasProfile ? "Your goals are active" : "Start by completing your profile";
+  const [streaks, setStreaks] = useState<StreakSummary | null>(null);
+
+  useEffect(() => {
+    if (!isSignedIn) {
+      setStreaks(null);
+      return;
+    }
+    getStreaks().then(setStreaks).catch(() => setStreaks(null));
+  }, [isSignedIn]);
   return <main className="page-shell">
     <section className="hero"><div className="hero-content"><span className="badge">✦ AI MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons"><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button>{isSignedIn
       ? <button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
+    {isSignedIn && streaks && <section className="streak-section" aria-label="Meal streaks">
+      <div className="streak-card"><span className="streak-icon" aria-hidden="true">🔥</span><div><p>CURRENT STREAK</p><strong>{streaks.current}</strong><small>{streaks.current === 1 ? "day" : "days"}</small></div></div>
+      <div className="streak-card"><span className="streak-icon" aria-hidden="true">🏆</span><div><p>BEST STREAK</p><strong>{streaks.longest}</strong><small>{streaks.longest === 1 ? "day" : "days"}</small></div></div>
+    </section>}
     <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>
   </main>;
 }

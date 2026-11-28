@@ -18,6 +18,7 @@ Käyttäjä voi esimerkiksi:
 * vaihtaa yksittäisen aterian uuteen
 * tarkastella reseptien valmistusohjeita
 * muodostaa ostoslistan viikon meal planin perusteella
+* merkitä suunnitellut ateriat syodyiksi ja seurata nykyista sekä pisinta streakia
 
 ## Käyttöliittymä
 

@@ -3,6 +3,7 @@ import {
   acceptDay,
   chooseRecipe,
   getSelections,
+  getStreaks,
   getWeek,
   mealTypeLabel,
   rerollMeal,
@@ -54,6 +55,20 @@ describe("mealTypeLabel", () => {
 
   it("keeps other meal names as they are", () => {
     expect(mealTypeLabel("Supper", ["Breakfast", "Lunch", "Dinner", "Supper"])).toBe("Supper");
+  });
+});
+
+describe("getStreaks", () => {
+  it("loads the current and longest streak", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ current: 4, longest: 12 })));
+
+    await expect(getStreaks()).resolves.toEqual({ current: 4, longest: 12 });
+  });
+
+  it("throws when streak loading fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
+
+    await expect(getStreaks()).rejects.toThrow("Streak loading failed");
   });
 });
 

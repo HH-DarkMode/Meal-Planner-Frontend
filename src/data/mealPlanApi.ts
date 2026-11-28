@@ -98,6 +98,19 @@ export async function getSelections(from: string, to: string): Promise<PlanEntry
   return knownEntries(data);
 }
 
+export type StreakSummary = {
+  current: number;
+  longest: number;
+};
+
+export async function getStreaks(): Promise<StreakSummary> {
+  const response = await apiFetch(`${mealPlanApi}/streaks`, { credentials: "include" });
+  if (!response.ok) {
+    throw new Error("Streak loading failed");
+  }
+  return (await response.json()) as StreakSummary;
+}
+
 // Merkitsee tietyn päivän aterian syödyksi tai syömättömäksi.
 export async function setEaten(date: string, mealType: MealType, eaten: boolean): Promise<void> {
   const response = await apiFetch(`${mealPlanApi}/selections/eaten`, {
