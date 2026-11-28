@@ -109,8 +109,8 @@ Coverage-mittaus 28.11.2026 (frontend- ja backend-luvut ovat erillisiä):
 
 | Testikokonaisuus | Testejä | Rivikattavuus | Haaraumakattavuus |
 |---|---:|---:|---:|
-| Frontend Vitest | 69 | 86,82 % | 82,60 % |
-| Backend JaCoCo | 76 | 74,04 % | 69,47 % |
+| Frontend Vitest | 73 | 89,26 % | 85,50 % |
+| Backend JaCoCo | 78 | 80,44 % | 76,11 % |
 
 Backend-testit ja coverage-raportti ajetaan backend-repositoriossa:
 
@@ -120,7 +120,7 @@ Backend-testit ja coverage-raportti ajetaan backend-repositoriossa:
 ```
 
 Mittaus ei kata E2E-testejä koodikattavuuslukuihin. Nykyiset testit menevät
-läpi: 69 Vitest-testiä, 13 Playwright-testiä ja 76 backend-testiä.
+läpi: 73 Vitest-testiä, 13 Playwright-testiä ja 78 backend-testiä.
 
 ## Backend-autentikointi
 
