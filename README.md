@@ -1,4 +1,4 @@
-# AI Meal Planner – Frontend
+# Meal Planner – Frontend
 
 [![Frontend CI](https://github.com/HH-DarkMode/Meal-Planner-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/HH-DarkMode/Meal-Planner-Frontend/actions/workflows/ci.yml)
 
@@ -18,7 +18,7 @@ Käyttäjä voi esimerkiksi:
 * vaihtaa yksittäisen aterian uuteen
 * tarkastella reseptien valmistusohjeita
 * muodostaa ostoslistan viikon meal planin perusteella
-* merkitä suunnitellut ateriat syodyiksi ja seurata nykyista sekä pisinta streakia
+* merkitä suunnitellut ateriat syödyiksi ja seurata ateria- sekä käyttöpäivästreakkeja
 
 ## Käyttöliittymä
 
@@ -79,29 +79,48 @@ vähintään 25 % energiasta.
 
 ## Toteutusteknologiat
 
-Frontendin alustavasti suunnitellut teknologiat ovat:
+Frontend käyttää seuraavia teknologioita:
 
 * **React**
 * **TypeScript**
-* **Vite** tai **Next.js**
-* **Tailwind CSS**
+* **Vite**
+* **CSS**
 * REST API
-* mahdollisesti Axios tai Fetch API backend-kommunikaatioon
+* **Axios** backend-kommunikaatioon
 
-Teknologiat voivat muuttua projektin edetessä.
+Backendin lähdekoodi on [Meal-Planner-Backend-repositoriossa](https://github.com/HH-DarkMode/Meal-Planner-Backend).
 
 ## Testit
 
-Frontendin Vitest-testit kattavat API-apufunktioita, ja Playwrightin E2E-testi
-varmistaa kirjautumisen sekä profiilin avaamisen selaimessa. Komennot:
+Vitest-yksikkötestit kattavat frontendin API-apufunktioita ja päivämäärälogiikkaa.
+Playwrightin E2E-testit varmistavat esimerkiksi kirjautumisen, profiilin ja
+viikkosuunnitelman selaimessa. Testit ajetaan komennoilla:
 
 ```powershell
 npm test
+npm test -- --coverage
 npm run test:e2e
 ```
 
-Molempien testitasojen ajaminen on määritetty myös GitHub Actions
-CI-workflow'hun push- ja pull request -tapahtumille `main`-haaraan.
+Vitest-testit, E2E-testit ja tuotantobuildi ajetaan myös GitHub Actions
+CI-workflow'ssa push- ja pull request -tapahtumissa `main`-haaraan.
+
+Coverage-mittaus 28.11.2026 (frontend- ja backend-luvut ovat erillisiä):
+
+| Testikokonaisuus | Testejä | Rivikattavuus | Haaraumakattavuus |
+|---|---:|---:|---:|
+| Frontend Vitest | 69 | 86,82 % | 82,60 % |
+| Backend JaCoCo | 76 | 74,04 % | 69,47 % |
+
+Backend-testit ja coverage-raportti ajetaan backend-repositoriossa:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd org.jacoco:jacoco-maven-plugin:0.8.14:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.14:report
+```
+
+Mittaus ei kata E2E-testejä koodikattavuuslukuihin. Nykyiset testit menevät
+läpi: 69 Vitest-testiä, 13 Playwright-testiä ja 76 backend-testiä.
 
 ## Backend-autentikointi
 
@@ -122,7 +141,8 @@ backendin aiempaan HttpOnly-evästeautentikointiin perustuva toiminta säilyy.
 
 ## Projektin tila
 
-Projekti on tällä hetkellä suunnitteluvaiheessa. Projektin edetessä README-tiedostoa tullaan päivittämään vastaamaan toteutettua sovellusta ja käytettyjä teknologioita.
+Sovellusta kehitetään aktiivisesti. README kuvaa nykyisiä frontendin
+ominaisuuksia, teknologioita ja testien ajamista.
 
 ## Projektin julkaisu linkki
 [AI-Meal-Planner](https://ai-meal-planner-darkmode.onrender.com/)

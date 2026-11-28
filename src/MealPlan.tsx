@@ -121,7 +121,7 @@ function MealPlan({ profile }: { profile: ProfileData | null }) {
   return (
   <main className="recipes-page meal-plan-page">
     <header className="recipes-page-header">
-      <span className="recipes-badge">✦ AI MEAL PLANNER</span>
+      <span className="recipes-badge">✦ MEAL PLANNER</span>
       <p className="recipes-eyebrow">MEAL PLAN</p>
       <h1>Plan the week.<br /><span>Eat with ease.</span></h1>
       <p className="recipes-description">See today&apos;s meals and your full weekly plan in one place.</p>

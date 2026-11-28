@@ -198,7 +198,7 @@ function Calendar() {
 
       {/* Page header */}
       <div className="calendar-page-header">
-        <span className="calendar-badge">✦ AI MEAL PLANNER</span>
+        <span className="calendar-badge">✦ MEAL PLANNER</span>
 
         <p className="calendar-eyebrow">CALENDAR</p>
 
