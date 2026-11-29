@@ -127,6 +127,20 @@ function MealPlan({ profile }: { profile: ProfileData | null }) {
       <p className="recipes-description">See today&apos;s meals and your full weekly plan in one place.</p>
     </header>
 
+    <details className="meal-plan-help">
+      <summary>How to use your meal plan</summary>
+      <div className="meal-plan-help-content">
+        <ol>
+          <li><strong>Set up your Profile first.</strong> Meal suggestions use your saved goals, dietary preferences and meals per day.</li>
+          <li><strong>Add meals.</strong> Select <em>Add</em> for one suggestion or <em>Accept all</em> to add all suggestions for a day. Select <em>Added ✓</em> to remove one meal; remove meals one at a time.</li>
+          <li><strong>Change a suggestion.</strong> Use ↻ before accepting it. Open the arrow to read the recipe, or use ♥▾ to choose a saved favourite.</li>
+          <li><strong>Track what you eat.</strong> Mark an accepted meal as <em>Eaten</em> after you have eaten it. This option is available for today&apos;s accepted meals.</li>
+        </ol>
+        <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. 🌱 <strong>Vegan swap</strong> points out ingredients for which a plant-based substitute may work. Check the recipe ingredients if a dietary restriction is important.</p>
+        <p>Use <em>Previous</em> and <em>Next</em> to browse other weeks. A day can be accepted all at once, but meals must be removed individually.</p>
+      </div>
+    </details>
+
     <section className="recipes-section">
       <div className="recipes-section-heading"><div>
         <p className="recipes-section-label">TODAY</p>
