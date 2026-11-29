@@ -127,9 +127,11 @@ function App() {
 function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onToggleMenu, onToggleTheme, onLogout, username, showSignIn }: Navigation & { view: View; themePreference: Theme; isDarkTheme: boolean; isMenuOpen: boolean; onToggleMenu: () => void; onToggleTheme: () => void; onLogout: () => void; username: string | null; showSignIn: boolean }) {
   const links: { view: View; label: string }[] = [
     { view: "home", label: "Home" },
-    { view: "meal-plan", label: "Meal plan" },
-    { view: "my-recipes", label: "My recipes" },
-    { view: "calendar", label: "Calendar" },
+    ...(username ? [
+      { view: "meal-plan" as const, label: "Meal plan" },
+      { view: "my-recipes" as const, label: "My recipes" },
+      { view: "calendar" as const, label: "Calendar" },
+    ] : []),
     { view: "about", label: "About us" },
   ];
   return <header className="header">
@@ -171,8 +173,8 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
     return () => { active = false; };
   }, [isSignedIn]);
   return <main className="page-shell">
-    <section className="hero"><div className="hero-content"><span className="badge">✦ MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons"><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button>{isSignedIn
-      ? <button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button>
+    <section className="hero"><div className="hero-content"><span className="badge">✦ MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
+      ? <><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button><button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button></>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
     {isSignedIn && streakError && <p className="recipes-message" role="alert">{streakError}</p>}
     {isSignedIn && streaks && appUsageStreak && <section className="streak-section" aria-label="Your streaks">
@@ -181,7 +183,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
       <StreakCard icon="📅" label="CURRENT APP USE STREAK" days={appUsageStreak.current} />
       <StreakCard icon="⭐" label="BEST APP USE STREAK" days={appUsageStreak.longest} />
     </section>}
-    <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>
+    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>}
   </main>;
 }
 
