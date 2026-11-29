@@ -111,6 +111,20 @@ test("weekly plan shows the whole week and highlights today", async ({ page }) =
   await expect(warning).toHaveAttribute("title", /Unknown ingredients: chicken stock/);
 });
 
+test("meal plan guide explains accepting, changing and tracking meals", async ({ page }) => {
+  await openMealPlan(page);
+  const guide = page.locator("details.meal-plan-help");
+
+  await expect(guide.locator("summary")).toHaveText("How to use your meal plan");
+  await guide.locator("summary").click();
+
+  await expect(guide).toHaveAttribute("open", "");
+  await expect(guide).toContainText("Accept all");
+  await expect(guide).toContainText("remove one meal");
+  await expect(guide).toContainText("Vegan swap");
+  await expect(guide).toContainText("Eaten");
+});
+
 test("user can add a suggestion to the plan", async ({ page }) => {
   const statusRequests = await openMealPlan(page);
   const breakfast = page.locator(".week-day-card.is-today .week-meal").filter({ hasText: "Overnight oats" });

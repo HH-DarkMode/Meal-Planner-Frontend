@@ -31,7 +31,7 @@ function Auth({ onAuthenticated, notice }: AuthProps) {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <p className="auth-eyebrow">DARKMODE AI MEAL PLANNER</p>
+        <p className="auth-eyebrow">MEAL PLANNER</p>
         <h1>{isRegistering ? "Create your account" : "Welcome back"}</h1>
         <p className="auth-description">
           {isRegistering ? "Save your meal planning profile securely." : "Sign in to access your meal plan and profile."}

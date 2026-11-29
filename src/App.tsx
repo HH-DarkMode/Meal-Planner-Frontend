@@ -11,6 +11,8 @@ import { getProfile } from "./data/profileApi";
 import { getCurrentUser, logout, type AuthUser } from "./data/authApi";
 import { authSessionExpiredEvent } from "./data/apiClient";
 import Auth from "./Auth";
+import { getStreaks, toDateString, type StreakSummary } from "./data/mealPlanApi";
+import { recordAppUsage } from "./data/appUsageApi";
 
 type Theme = "system" | "light" | "dark";
 type ResolvedTheme = Exclude<Theme, "system">;
@@ -113,7 +115,7 @@ function App() {
   return <div className={`app ${theme}`}>
     <Header view={view} navigate={navigate} themePreference={themePreference} isDarkTheme={isDarkTheme} isMenuOpen={isMenuOpen} onToggleMenu={() => setIsMenuOpen((open) => !open)} onToggleTheme={cycleTheme} onLogout={handleLogout} username={user?.username ?? null} showSignIn={!showAuth} />
     {showAuth && <Auth notice={authNotice} onAuthenticated={handleAuthenticated} />}
-    {view === "home" && <Home navigate={navigate} profile={profile} isSignedIn={user !== null} />}
+    {view === "home" && <Home key={user?.username ?? "anonymous"} navigate={navigate} profile={profile} isSignedIn={user !== null} />}
     {view === "about" && <About />}
     {user && view === "meal-plan" && <MealPlan profile={profile} />}
     {user && view === "my-recipes" && <MyRecipes onOpenMealPlan={() => navigate("meal-plan")} />}
@@ -125,9 +127,11 @@ function App() {
 function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onToggleMenu, onToggleTheme, onLogout, username, showSignIn }: Navigation & { view: View; themePreference: Theme; isDarkTheme: boolean; isMenuOpen: boolean; onToggleMenu: () => void; onToggleTheme: () => void; onLogout: () => void; username: string | null; showSignIn: boolean }) {
   const links: { view: View; label: string }[] = [
     { view: "home", label: "Home" },
-    { view: "meal-plan", label: "Meal plan" },
-    { view: "my-recipes", label: "My recipes" },
-    { view: "calendar", label: "Calendar" },
+    ...(username ? [
+      { view: "meal-plan" as const, label: "Meal plan" },
+      { view: "my-recipes" as const, label: "My recipes" },
+      { view: "calendar" as const, label: "Calendar" },
+    ] : []),
     { view: "about", label: "About us" },
   ];
   return <header className="header">
@@ -146,12 +150,49 @@ function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onTo
 function Home({ navigate, profile, isSignedIn }: Navigation & { profile: ProfileData | null; isSignedIn: boolean }) {
   const hasProfile = isProfileComplete(profile);
   const note = !isSignedIn ? "Sign in or create an account to get started" : hasProfile ? "Your goals are active" : "Start by completing your profile";
+  const [streaks, setStreaks] = useState<StreakSummary | null>(null);
+  const [appUsageStreak, setAppUsageStreak] = useState<StreakSummary | null>(null);
+  const [streakError, setStreakError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSignedIn) return;
+    let active = true;
+    const today = toDateString(new Date());
+    Promise.all([getStreaks(today), recordAppUsage(today)])
+      .then(([mealStreak, usageStreak]) => {
+        if (!active) return;
+        setStreaks(mealStreak);
+        setAppUsageStreak(usageStreak);
+        setStreakError(null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setStreaks(null);
+        setAppUsageStreak(null);
+        setStreakError("Could not load your streaks. Try again later.");
+      });
+    return () => { active = false; };
+  }, [isSignedIn]);
   return <main className="page-shell">
-    <section className="hero"><div className="hero-content"><span className="badge">✦ AI MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons"><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button>{isSignedIn
-      ? <button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button>
+    <section className="hero"><div className="hero-content"><span className="badge">✦ MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
+      ? <><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button><button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button></>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
-    <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button></div></section>
+    {isSignedIn && streakError && <p className="recipes-message" role="alert">{streakError}</p>}
+    {isSignedIn && streaks && appUsageStreak && <section className="streak-section" aria-label="Your streaks">
+      <StreakCard icon="🔥" label="CURRENT MEAL STREAK" days={streaks.current} />
+      <StreakCard icon="🏆" label="BEST MEAL STREAK" days={streaks.longest} />
+      <StreakCard icon="📅" label="CURRENT APP USE STREAK" days={appUsageStreak.current} />
+      <StreakCard icon="⭐" label="BEST APP USE STREAK" days={appUsageStreak.longest} />
+    </section>}
+    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button></div></section>}
   </main>;
+}
+
+function StreakCard({ icon, label, days }: { icon: string; label: string; days: number }) {
+  return <div className="streak-card">
+    <span className="streak-icon" aria-hidden="true">{icon}</span>
+    <div><p>{label}</p><strong>{days}</strong><small>{days === 1 ? "day" : "days"}</small></div>
+  </div>;
 }
 
 function NutritionCard({ profile }: { profile: ProfileData | null }) {

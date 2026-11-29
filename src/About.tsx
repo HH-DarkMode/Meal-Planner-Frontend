@@ -3,10 +3,10 @@ import "./About.css";
 function About() {
   return <main className="about-page">
     <section className="about-hero">
-      <span className="about-badge">✦ AI MEAL PLANNER</span>
+      <span className="about-badge">✦ MEAL PLANNER</span>
       <p className="about-eyebrow">ABOUT US</p>
       <h1>Good food makes<br /><span>everyday life easier.</span></h1>
-      <p className="about-intro">AI Meal Planner helps you plan meals, track nutrition goals, and find recipes that fit your routine without the unnecessary hassle.</p>
+      <p className="about-intro">Meal Planner helps you plan meals, track nutrition goals, and find recipes that fit your routine without the unnecessary hassle.</p>
     </section>
 
     <section className="about-grid">
