@@ -9,18 +9,13 @@ Meal Planner on web-sovellus, jonka tarkoituksena on auttaa käyttäjiä suunnit
 Käyttäjä voi esimerkiksi:
 
 * rekisteröityä ja kirjautua sovellukseen
-* määrittää päivittäisen kalorimääränsä
-* määrittää proteiini-, hiilihydraatti- ja rasvatavoitteensa
-* määrittää ruokavalioon liittyviä rajoitteita
-* ilmoittaa kotona olevia raaka-aineita
-* hakea elintarvikkeita
-* luoda tekoälyn avulla reseptejä
-* muodostaa yhden tai useamman päivän meal planin
-* tarkastella aterioiden ravintoarvoja
-* vaihtaa yksittäisen aterian uuteen
-* tarkastella reseptien valmistusohjeita
-* muodostaa ostoslistan viikon meal planin perusteella
-* merkitä suunnitellut ateriat syödyiksi ja seurata ateria- sekä käyttöpäivästreakkeja
+* tallentaa profiiliin ravintotavoitteensa ja ruokavalionsa
+* saada profiilin perusteella ateriaehdotuksia viikkosuunnitelmaan
+* hyväksyä ehdotuksia, vaihtaa aterioita ja merkitä päivän aterioita syödyiksi
+* avata reseptien ainesosat, valmistusohjeet ja ravintoarvot
+* tallentaa suosikkireseptejä ja lisätä niitä suunnitelmaan
+* tarkastella hyväksyttyjä aterioita kalenterissa sekä seurata käyttö- ja ateriastreakkeja
+* vaihtaa vaalean, tumman ja järjestelmän teeman välillä
 
 ## Backlog
 
@@ -28,7 +23,7 @@ Projektin tehtävät ja backlog löytyvät [GitHub Projects -backlogista](https:
 
 ## Tuotantoympäristö
 
-* **Frontend:** [Meal Planner](https://ai-meal-planner-darkmode.onrender.com/)
+* **Frontend:** [Meal Planner](https://mealplanner-ic9o.onrender.com/)
 * **Backend:** [Meal Planner backend](https://meal-planner-backend-git-darkmode-aimealplanner.2.rahtiapp.fi)
 
 ## Swagger-dokumentaatio
@@ -162,25 +157,17 @@ Tämä projekti on lisensoitu GNU General Public License v3.0 -lisenssillä.
 
 Lisätietoja lisenssin ehdoista löytyy [LICENSE](LICENSE)-tiedostosta.
 
+## Käyttöohje
+
+Katso käyttäjille tarkoitettu [AI Meal Plannerin käyttöohje](docs/kaytto-ohje.md).
+
 ## Käyttöliittymä
 
-Sovelluksen alustava käyttöliittymä sisältää esimerkiksi:
-
-### Dashboard
-
-Käyttäjä näkee päivän ateriat sekä ravitsemustavoitteiden etenemisen.
-
-### Meal Planner
-
-Viikko- tai kalenterinäkymä, josta käyttäjä voi tarkastella ja muokata viikon aterioita.
-
-### Recipe
-
-Reseptin nimi, ainesosat, valmistusohjeet sekä ravintoarvot.
-
-### Shopping List
-
-Automaattisesti meal planin perusteella muodostettu ostoslista.
+Etusivulta pääsee profiiliin ja ateriasuunnitelmaan. **Meal plan** näyttää
+päivän ateriat ja koko viikon suunnitelman, **My recipes** tallennetut
+suosikit, **Calendar** hyväksytyt ateriat ja **Profile** käyttäjän tavoitteet
+sekä ruokavaliot. Katso [käyttöohjeesta](docs/kaytto-ohje.md), miten sivuja
+käytetään.
 
 ## Ravintotavoitteiden laskenta
 
