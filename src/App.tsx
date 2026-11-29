@@ -234,45 +234,47 @@ function NutritionCard({ profile }: { profile: ProfileData | null }) {
       <span className="nutrition-status"><i /> Active</span>
     </div>
 
-    <div className="calorie-ring" role="img" aria-label={`${calories} kilocalories per day`}>
-      <div
-        className="calorie-ring-chart"
-        style={{
-          background: `conic-gradient(
-            #f0a64a 0 ${proteinShare}%,
-            #54b97a ${proteinShare}% ${proteinShare + carbsShare}%,
-            #7c91d8 ${proteinShare + carbsShare}% 100%
-          )`,
-        }}
-      />
-      <span className="ring-orbit ring-orbit-one" />
-      <span className="ring-orbit ring-orbit-two" />
-      <div className="calorie-ring-content">
-        <span className="calorie-spark">✦</span>
-        <strong>{calories.toLocaleString()}</strong>
-        <small>kcal / day</small>
+    <div className="nutrition-card-body">
+      <div className="calorie-ring" role="img" aria-label={`${calories} kilocalories per day`}>
+        <div
+          className="calorie-ring-chart"
+          style={{
+            background: `conic-gradient(
+              #f0a64a 0 ${proteinShare}%,
+              #54b97a ${proteinShare}% ${proteinShare + carbsShare}%,
+              #7c91d8 ${proteinShare + carbsShare}% 100%
+            )`,
+          }}
+        />
+        <span className="ring-orbit ring-orbit-one" />
+        <span className="ring-orbit ring-orbit-two" />
+        <div className="calorie-ring-content">
+          <span className="calorie-spark">✦</span>
+          <strong>{calories.toLocaleString()}</strong>
+          <small>kcal / day</small>
+        </div>
       </div>
-    </div>
 
-    <div className="nutrition-macros" aria-label="Daily macro targets">
-      <NutritionValue
-        label="Protein"
-        value={`${protein} g`}
-        share={proteinShare}
-        tone="protein"
-      />
-      <NutritionValue
-        label="Carbs"
-        value={`${carbs} g`}
-        share={carbsShare}
-        tone="carbs"
-      />
-      <NutritionValue
-        label="Fat"
-        value={`${fat} g`}
-        share={fatShare}
-        tone="fat"
-      />
+      <div className="nutrition-macros" aria-label="Daily macro targets">
+        <NutritionValue
+          label="Protein"
+          value={`${protein} g`}
+          share={proteinShare}
+          tone="protein"
+        />
+        <NutritionValue
+          label="Carbs"
+          value={`${carbs} g`}
+          share={carbsShare}
+          tone="carbs"
+        />
+        <NutritionValue
+          label="Fat"
+          value={`${fat} g`}
+          share={fatShare}
+          tone="fat"
+        />
+      </div>
     </div>
   </div>;
 }
