@@ -11,8 +11,8 @@ import { getProfile } from "./data/profileApi";
 import { getCurrentUser, logout, type AuthUser } from "./data/authApi";
 import { authSessionExpiredEvent } from "./data/apiClient";
 import Auth from "./Auth";
-import { getStreaks, type StreakSummary } from "./data/mealPlanApi";
-import { recordAppUsage, type AppUsageStreak } from "./data/appUsageApi";
+import { getStreaks, toDateString, type StreakSummary } from "./data/mealPlanApi";
+import { recordAppUsage } from "./data/appUsageApi";
 
 type Theme = "system" | "light" | "dark";
 type ResolvedTheme = Exclude<Theme, "system">;
@@ -148,13 +148,14 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
   const hasProfile = isProfileComplete(profile);
   const note = !isSignedIn ? "Sign in or create an account to get started" : hasProfile ? "Your goals are active" : "Start by completing your profile";
   const [streaks, setStreaks] = useState<StreakSummary | null>(null);
-  const [appUsageStreak, setAppUsageStreak] = useState<AppUsageStreak | null>(null);
+  const [appUsageStreak, setAppUsageStreak] = useState<StreakSummary | null>(null);
   const [streakError, setStreakError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSignedIn) return;
     let active = true;
-    Promise.all([getStreaks(), recordAppUsage()])
+    const today = toDateString(new Date());
+    Promise.all([getStreaks(today), recordAppUsage(today)])
       .then(([mealStreak, usageStreak]) => {
         if (!active) return;
         setStreaks(mealStreak);

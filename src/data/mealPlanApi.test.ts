@@ -60,15 +60,20 @@ describe("mealTypeLabel", () => {
 
 describe("getStreaks", () => {
   it("loads the current and longest streak", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ current: 4, longest: 12 })));
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ current: 4, longest: 12 }));
+    vi.stubGlobal("fetch", fetchMock);
 
-    await expect(getStreaks()).resolves.toEqual({ current: 4, longest: 12 });
+    await expect(getStreaks("2026-11-29")).resolves.toEqual({ current: 4, longest: 12 });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/api/meal-plan/streaks?today=2026-11-29"),
+      expect.objectContaining({ credentials: "include" }),
+    );
   });
 
   it("throws when streak loading fails", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
 
-    await expect(getStreaks()).rejects.toThrow("Streak loading failed");
+    await expect(getStreaks("2026-11-29")).rejects.toThrow("Streak loading failed");
   });
 });
 

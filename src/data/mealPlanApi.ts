@@ -103,8 +103,9 @@ export type StreakSummary = {
   longest: number;
 };
 
-export async function getStreaks(): Promise<StreakSummary> {
-  const response = await apiFetch(`${mealPlanApi}/streaks`, { credentials: "include" });
+export async function getStreaks(today: string): Promise<StreakSummary> {
+  const params = new URLSearchParams({ today });
+  const response = await apiFetch(`${mealPlanApi}/streaks?${params}`, { credentials: "include" });
   if (!response.ok) {
     throw new Error("Streak loading failed");
   }

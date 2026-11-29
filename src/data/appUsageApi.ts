@@ -1,14 +1,13 @@
 import { apiFetch } from "./apiClient";
+import type { StreakSummary } from "./mealPlanApi";
 
 const appUsageApi = `${import.meta.env.VITE_BACKEND_URL}/api/activity`;
 
-export type AppUsageStreak = {
-  current: number;
-  longest: number;
-};
+export type AppUsageStreak = StreakSummary;
 
-export async function recordAppUsage(): Promise<AppUsageStreak> {
-  const response = await apiFetch(`${appUsageApi}/use`, {
+export async function recordAppUsage(today: string): Promise<AppUsageStreak> {
+  const params = new URLSearchParams({ today });
+  const response = await apiFetch(`${appUsageApi}/use?${params}`, {
     method: "POST",
     credentials: "include",
   });
