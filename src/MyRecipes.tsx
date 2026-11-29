@@ -15,7 +15,7 @@ function MyRecipes({ onOpenMealPlan }: { onOpenMealPlan: () => void }) {
 
   return <main className="recipes-page">
     <header className="recipes-page-header">
-      <span className="recipes-badge">✦ AI MEAL PLANNER</span>
+      <span className="recipes-badge">✦ MEAL PLANNER</span>
       <p className="recipes-eyebrow">MY RECIPES</p>
       <h1>Your favourite recipes.<br /><span>In one place.</span></h1>
       <p className="recipes-description">Save the recipes you love with a ♡ and find them here.</p>
