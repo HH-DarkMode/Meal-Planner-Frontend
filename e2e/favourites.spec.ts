@@ -130,7 +130,7 @@ test("My recipes lists favourites and removing the last one shows the empty stat
   await openPage(page, "My recipes");
 
   // Suosikki näkyy korttina
-  await expect(page.getByRole("heading", { name: "Saved recipes" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your favourite recipes");
   await expect(page.locator(".recipe-meal-card")).toContainText("Pesto pasta");
 
   // ♥ poistaa suosikin: kortti katoaa, tyhjä tila näkyy ja backendille lähtee poistopyyntö

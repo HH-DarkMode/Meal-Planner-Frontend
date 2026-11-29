@@ -182,22 +182,6 @@ button {
   padding: 28px 0 90px;
 }
 
-/* Sivujen merkki (esim. "✦ MEAL PLANNER"). Jokaisella sivulla on oma luokkanimi,
-   mutta tyyli määritellään vain tässä, jotta merkki näyttää samalta joka sivulla. */
-.badge,
-.about-badge,
-.calendar-badge,
-.recipes-badge {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--surface-soft);
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
 /* Sivun nimi otsikon yläpuolella (esim. CALENDAR): pieni ja vihreä. */
 .about-eyebrow,
 .calendar-eyebrow,
@@ -210,16 +194,17 @@ button {
   letter-spacing: 1.5px;
 }
 
-/* Väli merkin ja sivun nimen välissä. Kirjautumiskortissa ei ole merkkiä, joten siltä väli puuttuu. */
+/* Sivun nimi on otsikkoalueen ensimmäinen rivi, joten sen ylä- ja alaväli on nolla.
+   Väli otsikkoon tulee h1:n omasta marginaalista. */
 .about-eyebrow,
 .calendar-eyebrow,
 .recipes-eyebrow,
 .profile-label {
-  margin: 30px 0 0;
+  margin: 0;
 }
 
 .eyebrow {
-  margin: 30px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
@@ -243,12 +228,12 @@ h2 {
 .recipes-page-header h1,
 .profile-header h1 {
   margin: 14px 0 22px;
-  font-size: clamp(48px, 7vw, 76px);
+  font-size: clamp(40px, 5.5vw, 60px);
   line-height: 0.98;
   letter-spacing: -0.8px;
 }
 
-/* Otsikon toinen osa vihreällä, esim. "My <span>calendar.</span>" */
+/* Otsikon toinen osa vihreällä, esim. "Look back. <span>Stay on track.</span>" */
 .hero h1 span,
 .about-hero h1 span,
 .calendar-page-header h1 span,
@@ -256,13 +241,14 @@ h2 {
   color: var(--green);
 }
 
-/* Puhelimella otsikko skaalautuu näytön leveyden mukaan. */
+/* Puhelimella otsikko skaalautuu näytön leveyden mukaan, sama koko kaikilla sivuilla. */
 @media (max-width: 700px) {
   .hero h1,
   .about-hero h1,
   .calendar-page-header h1,
-  .recipes-page-header h1 {
-    font-size: clamp(47px, 14vw, 70px);
+  .recipes-page-header h1,
+  .profile-header h1 {
+    font-size: clamp(36px, 11vw, 52px);
   }
 }
 
@@ -702,41 +688,52 @@ h2 {
   background: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
-.home-help {
-  margin-top: 20px;
+/* Avattava ohje (Home ja Meal plan). Sama tyyli molemmilla, vain välit ovat sivukohtaiset. */
+.home-help,
+.meal-plan-help {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
 }
 
-.home-help summary {
+.home-help {
+  margin-top: 20px;
+}
+
+.home-help summary,
+.meal-plan-help summary {
   padding: 18px 22px;
   color: var(--text);
   font-weight: 700;
   cursor: pointer;
 }
 
-.home-help[open] summary {
+.home-help[open] summary,
+.meal-plan-help[open] summary {
   border-bottom: 1px solid var(--line);
 }
 
-.home-help-content {
+.home-help-content,
+.meal-plan-help-content {
   padding: 20px 24px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
 }
 
-.home-help-content ol {
+.home-help-content ol,
+.meal-plan-help-content ol {
   margin: 0 0 16px;
   padding-left: 22px;
 }
 
-.home-help-content li + li {
+.home-help-content li + li,
+.meal-plan-help-content li + li {
   margin-top: 8px;
 }
 
-.home-help-content p:last-child {
+.home-help-content p:last-child,
+.meal-plan-help-content p:last-child {
   margin-bottom: 0;
 }
 

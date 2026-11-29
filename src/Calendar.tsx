@@ -198,17 +198,16 @@ function Calendar() {
 
       {/* Page header */}
       <div className="calendar-page-header">
-        <span className="calendar-badge">✦ MEAL PLANNER</span>
-
         <p className="calendar-eyebrow">CALENDAR</p>
 
         <h1>
-          My <span>calendar.</span>
+          Look back.
+          <br />
+          <span>Stay on track.</span>
         </h1>
 
         <p className="calendar-description">
-          Plan your weekly meals and keep track of your daily nutrition in
-          one place.
+          See what you planned and ate, and your daily nutrition totals.
         </p>
       </div>
 

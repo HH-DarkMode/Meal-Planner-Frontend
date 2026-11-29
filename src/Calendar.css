@@ -585,10 +585,6 @@
 }
 
 @media (max-width: 420px) {
-  .calendar-page-header h1 {
-    font-size: 46px;
-  }
-
   .calendar-meal-card {
     padding: 14px;
   }

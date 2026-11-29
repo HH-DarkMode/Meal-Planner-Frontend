@@ -119,10 +119,6 @@
 }
 
 @media (max-width: 420px) {
-  .about-hero h1 {
-    font-size: 46px;
-  }
-
   .contact-copy h2 {
     font-size: 32px;
   }

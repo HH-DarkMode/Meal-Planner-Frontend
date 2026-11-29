@@ -15,19 +15,12 @@ function MyRecipes({ onOpenMealPlan }: { onOpenMealPlan: () => void }) {
 
   return <main className="recipes-page">
     <header className="recipes-page-header">
-      <span className="recipes-badge">✦ MEAL PLANNER</span>
       <p className="recipes-eyebrow">MY RECIPES</p>
       <h1>Your favourite recipes.<br /><span>In one place.</span></h1>
-      <p className="recipes-description">Save the recipes you love with a ♡ and find them here.</p>
+      <p className="recipes-description">Save the recipes you love with a ♡ and find them here. Add one to your plan with ♥▾ on the Meal plan page.</p>
     </header>
 
     <section className="recipes-section">
-      <div className="recipes-section-heading"><div>
-        <p className="recipes-section-label">MY RECIPES</p>
-        <h2>Saved recipes</h2>
-        <p className="recipes-section-subtitle">Add a favourite to your plan with ♥▾ on the Meal plan page.</p>
-      </div></div>
-
       {loadFailed && <p className="recipes-message">Could not load your favourites. Is the backend running?</p>}
       {!loadFailed && !favourites && <p className="recipes-message">Loading your favourites...</p>}
       {error && <p className="recipes-message">{error}</p>}
