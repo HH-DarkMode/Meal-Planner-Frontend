@@ -26,6 +26,8 @@
 .profile-avatar {
   width: 95px;
   height: 95px;
+  /* Ei kavennu otsikon vieressä, joten pysyy pyöreänä. */
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--green);
 
@@ -89,9 +91,11 @@
 
 /* CARDS */
 
+/* minmax(0, 1fr): sarake saa kaventua sisältöään kapeammaksi. Pelkällä 1fr:llä
+   Safari levittää korttia lomakekenttien oletusleveyden verran ruudun yli. */
 .profile-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 23px;
 }
 
@@ -126,6 +130,8 @@
 .profile-field {
   margin-bottom: 22px;
   flex: 1;
+  /* Flex-asettelussa kenttä saa kaventua, muuten Safari levittää rivin yli reunan. */
+  min-width: 0;
 }
 
 .profile-field label {
@@ -138,6 +144,7 @@
 
 .field-value {
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   background: var(--surface-soft);
   border-radius: 10px;
@@ -323,8 +330,9 @@ select.field-input {
 
 .macro-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  margin-top: 16px;
 }
 
 .macro-box {
@@ -384,37 +392,6 @@ select.field-input {
 
 .nutrition-header {
   padding-bottom: 12px;
-}
-
-.nutrition-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.nutrition-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.nutrition-field input {
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--surface-soft);
-  color: var(--text);
-  padding: 12px 14px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.nutrition-field input:focus {
-  outline: none;
-  border-color: var(--green);
 }
 
 .recipe-impact {
@@ -497,7 +474,7 @@ select.field-input {
   }
 
   .profile-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .save-controls {
@@ -545,7 +522,7 @@ select.field-input {
   .goal-options,
   .macro-grid,
   .diet-options {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .goal-summary-heading {

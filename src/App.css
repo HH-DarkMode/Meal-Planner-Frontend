@@ -671,34 +671,6 @@ h2 {
   color: var(--green);
 }
 
-.nutrition-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.nutrition-grid div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.nutrition-grid span,
-.nutrition-grid em {
-  color: var(--muted);
-  font-size: 11px;
-  font-style: normal;
-}
-
-.nutrition-grid strong {
-  font-size: 17px;
-}
-
-.nutrition-grid em {
-  color: var(--green);
-  font-size: 10px;
-}
-
 .content-section {
   margin-top: 20px;
   padding: 32px;

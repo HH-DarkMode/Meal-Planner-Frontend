@@ -342,7 +342,8 @@
   font-size: 13px;
 }
 
-.macro-grid {
+/* Päivän makrot neljänä laatikkona. Oma nimi, jotta Profile-sivun .macro-grid ei vaikuta tähän. */
+.calendar-macro-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
@@ -375,7 +376,7 @@
 }
 
 @media (max-width: 700px) {
-  .macro-grid {
+  .calendar-macro-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
