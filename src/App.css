@@ -299,9 +299,15 @@ h2 {
   color: #fff;
 }
 
-.primary-button:hover {
+.primary-button:hover:not(:disabled) {
   background: var(--green-dark);
   transform: translateY(-2px);
+}
+
+/* Pois käytöstä, esim. tallennuksen aikana: himmeä eikä reagoi hiireen. */
+.primary-button:disabled {
+  opacity: .65;
+  cursor: wait;
 }
 
 .secondary-button {

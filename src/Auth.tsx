@@ -47,7 +47,7 @@ function Auth({ onAuthenticated, notice }: AuthProps) {
             <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={isRegistering ? "new-password" : "current-password"} minLength={8} required />
           </label>
           {error && <p className="auth-error" role="alert">{error}</p>}
-          <button className="auth-submit" type="submit" disabled={isSubmitting}>
+          <button className="primary-button auth-submit" type="submit" disabled={isSubmitting}>
             {isSubmitting ? "Please wait..." : isRegistering ? "Create account" : "Sign in"}
           </button>
         </form>

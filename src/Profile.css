@@ -55,23 +55,6 @@
   line-height: 1.7;
 }
 
-.save-button {
-  border: none;
-  border-radius: 11px;
-  padding: 17px 25px;
-
-  background: var(--green);
-  color: white;
-
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.save-button:hover {
-  background: var(--green-dark);
-}
-
 /* Omassa sarakkeessaan, jotta viestin ilmestyminen ei siirrä nappia:
    .profile-header:n space-between näkee aina vain kaksi lasta (intro, save-controls). */
 .save-controls {
