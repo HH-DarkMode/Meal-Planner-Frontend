@@ -1,12 +1,12 @@
 .about-page {
   width: min(1180px, calc(100% - 48px));
   margin: auto;
-  padding: 72px 0 96px;
+  padding: 40px 0 96px;
 }
 
 .about-hero {
   max-width: 760px;
-  padding: 28px 0 64px;
+  padding: 28px 0 32px;
 }
 
 .about-intro,
@@ -57,7 +57,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(30px, 7vw, 90px);
-  margin-top: 80px;
+  margin-top: 56px;
   padding: clamp(24px, 5vw, 50px);
 }
 
@@ -105,7 +105,12 @@
 @media (max-width: 760px) {
   .about-page {
     width: min(100% - 32px, 580px);
-    padding: 42px 0 70px;
+    padding: 24px 0 70px;
+  }
+
+  /* Sama yläväli kuin muiden sivujen otsikkoalueella mobiilissa. */
+  .about-hero {
+    padding-top: 12px;
   }
 
   .about-grid,
@@ -114,15 +119,11 @@
   }
 
   .contact-section {
-    margin-top: 60px;
+    margin-top: 40px;
   }
 }
 
 @media (max-width: 420px) {
-  .about-hero h1 {
-    font-size: 46px;
-  }
-
   .contact-copy h2 {
     font-size: 32px;
   }

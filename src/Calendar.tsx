@@ -198,34 +198,21 @@ function Calendar() {
 
       {/* Page header */}
       <div className="calendar-page-header">
-        <span className="calendar-badge">✦ MEAL PLANNER</span>
-
         <p className="calendar-eyebrow">CALENDAR</p>
 
         <h1>
-          My <span>calendar.</span>
+          Look back.
+          <br />
+          <span>Stay on track.</span>
         </h1>
 
         <p className="calendar-description">
-          Plan your weekly meals and keep track of your daily nutrition in
-          one place.
+          See what you planned and ate, and your daily nutrition totals.
         </p>
       </div>
 
       {/* Calendar */}
       <section className="calendar-section">
-        <div className="calendar-section-heading">
-          <div>
-            <div className="calendar-section-label">MEAL PLAN</div>
-
-            <h2>Meal plan</h2>
-
-            <p className="calendar-section-subtitle">
-              Select a day to see your meals.
-            </p>
-          </div>
-        </div>
-
         <div className="calendar-card">
           <CalendarComponent
             onChange={handleDateChange}
@@ -288,10 +275,6 @@ function Calendar() {
       <section className="selected-day-section">
         <div className="selected-day-heading">
           <div>
-            <div className="calendar-section-label">
-              SELECTED DAY
-            </div>
-
             <h2>
               {selectedDateString === todayString
                 ? "Today"

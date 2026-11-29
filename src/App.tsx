@@ -174,7 +174,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
     return () => { active = false; };
   }, [isSignedIn]);
   return <main className="page-shell">
-    <section className="hero"><div className="hero-content"><span className="badge">✦ MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
+    <section className="hero"><div className="hero-content"><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
       ? <><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button><button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button></>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
     <details className="home-help">
@@ -183,7 +183,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
         <ol>
           <li><strong>Start with your Profile.</strong> Save your details, nutrition goals, meal count and dietary preferences first. They guide your meal suggestions.</li>
           <li><strong>Plan meals.</strong> Open Meal plan to get recipe suggestions for each meal and review their ingredients and instructions.</li>
-          <li><strong>Save favourites.</strong> Tap ♡ on a recipe to keep it in My recipes; use the heart menu on Meal plan to choose a saved recipe for a meal.</li>
+          <li><strong>Save favourites.</strong> Tap ♡ on a recipe to keep it in My recipes; use ♥▾ on Meal plan to choose a saved recipe for a meal.</li>
         </ol>
         <p><strong>Nutrition and diets:</strong> recipe suggestions use the recipe database and your profile. Nutrition values come from the recipe data or, when available, Fineli. Fineli food matches also help check dietary preferences.</p>
         <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. Check the recipe ingredients if a dietary restriction is important.</p>
@@ -196,7 +196,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
       <StreakCard icon="📅" label="CURRENT APP USE STREAK" days={appUsageStreak.current} />
       <StreakCard icon="⭐" label="BEST APP USE STREAK" days={appUsageStreak.longest} />
     </section>}
-    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button></div></section>}
+    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("calendar")}>Calendar</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>}
   </main>;
 }
 
@@ -234,45 +234,47 @@ function NutritionCard({ profile }: { profile: ProfileData | null }) {
       <span className="nutrition-status"><i /> Active</span>
     </div>
 
-    <div className="calorie-ring" role="img" aria-label={`${calories} kilocalories per day`}>
-      <div
-        className="calorie-ring-chart"
-        style={{
-          background: `conic-gradient(
-            #f0a64a 0 ${proteinShare}%,
-            #54b97a ${proteinShare}% ${proteinShare + carbsShare}%,
-            #7c91d8 ${proteinShare + carbsShare}% 100%
-          )`,
-        }}
-      />
-      <span className="ring-orbit ring-orbit-one" />
-      <span className="ring-orbit ring-orbit-two" />
-      <div className="calorie-ring-content">
-        <span className="calorie-spark">✦</span>
-        <strong>{calories.toLocaleString()}</strong>
-        <small>kcal / day</small>
+    <div className="nutrition-card-body">
+      <div className="calorie-ring" role="img" aria-label={`${calories} kilocalories per day`}>
+        <div
+          className="calorie-ring-chart"
+          style={{
+            background: `conic-gradient(
+              #f0a64a 0 ${proteinShare}%,
+              #54b97a ${proteinShare}% ${proteinShare + carbsShare}%,
+              #7c91d8 ${proteinShare + carbsShare}% 100%
+            )`,
+          }}
+        />
+        <span className="ring-orbit ring-orbit-one" />
+        <span className="ring-orbit ring-orbit-two" />
+        <div className="calorie-ring-content">
+          <span className="calorie-spark">✦</span>
+          <strong>{calories.toLocaleString()}</strong>
+          <small>kcal / day</small>
+        </div>
       </div>
-    </div>
 
-    <div className="nutrition-macros" aria-label="Daily macro targets">
-      <NutritionValue
-        label="Protein"
-        value={`${protein} g`}
-        share={proteinShare}
-        tone="protein"
-      />
-      <NutritionValue
-        label="Carbs"
-        value={`${carbs} g`}
-        share={carbsShare}
-        tone="carbs"
-      />
-      <NutritionValue
-        label="Fat"
-        value={`${fat} g`}
-        share={fatShare}
-        tone="fat"
-      />
+      <div className="nutrition-macros" aria-label="Daily macro targets">
+        <NutritionValue
+          label="Protein"
+          value={`${protein} g`}
+          share={proteinShare}
+          tone="protein"
+        />
+        <NutritionValue
+          label="Carbs"
+          value={`${carbs} g`}
+          share={carbsShare}
+          tone="carbs"
+        />
+        <NutritionValue
+          label="Fat"
+          value={`${fat} g`}
+          share={fatShare}
+          tone="fat"
+        />
+      </div>
     </div>
   </div>;
 }

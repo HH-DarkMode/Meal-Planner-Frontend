@@ -171,31 +171,17 @@ button {
 .page-shell {
   width: min(1180px, calc(100% - 48px));
   margin: auto;
-  padding: 72px 0 96px;
+  padding: 40px 0 96px;
 }
 
+/* Etusivun yläosa: teksti vasemmalla, ravintokortti oikealla. align-items: start pitää
+   otsikon samalla korkeudella kuin muilla sivuilla, vaikka kortti olisi tekstiä korkeampi. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
-  align-items: center;
-  gap: clamp(34px, 7vw, 90px);
-  padding: 28px 0 90px;
-}
-
-/* Sivujen merkki (esim. "✦ MEAL PLANNER"). Jokaisella sivulla on oma luokkanimi,
-   mutta tyyli määritellään vain tässä, jotta merkki näyttää samalta joka sivulla. */
-.badge,
-.about-badge,
-.calendar-badge,
-.recipes-badge {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--surface-soft);
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 580px);
+  align-items: start;
+  gap: clamp(34px, 5vw, 72px);
+  padding: 28px 0 48px;
 }
 
 /* Sivun nimi otsikon yläpuolella (esim. CALENDAR): pieni ja vihreä. */
@@ -210,16 +196,17 @@ button {
   letter-spacing: 1.5px;
 }
 
-/* Väli merkin ja sivun nimen välissä. Kirjautumiskortissa ei ole merkkiä, joten siltä väli puuttuu. */
+/* Sivun nimi on otsikkoalueen ensimmäinen rivi, joten sen ylä- ja alaväli on nolla.
+   Väli otsikkoon tulee h1:n omasta marginaalista. */
 .about-eyebrow,
 .calendar-eyebrow,
 .recipes-eyebrow,
 .profile-label {
-  margin: 30px 0 0;
+  margin: 0;
 }
 
 .eyebrow {
-  margin: 30px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
@@ -243,12 +230,12 @@ h2 {
 .recipes-page-header h1,
 .profile-header h1 {
   margin: 14px 0 22px;
-  font-size: clamp(48px, 7vw, 76px);
+  font-size: clamp(40px, 5.5vw, 60px);
   line-height: 0.98;
   letter-spacing: -0.8px;
 }
 
-/* Otsikon toinen osa vihreällä, esim. "My <span>calendar.</span>" */
+/* Otsikon toinen osa vihreällä, esim. "Look back. <span>Stay on track.</span>" */
 .hero h1 span,
 .about-hero h1 span,
 .calendar-page-header h1 span,
@@ -256,18 +243,20 @@ h2 {
   color: var(--green);
 }
 
-/* Puhelimella otsikko skaalautuu näytön leveyden mukaan. */
+/* Puhelimella otsikko skaalautuu näytön leveyden mukaan, sama koko kaikilla sivuilla. */
 @media (max-width: 700px) {
   .hero h1,
   .about-hero h1,
   .calendar-page-header h1,
-  .recipes-page-header h1 {
-    font-size: clamp(47px, 14vw, 70px);
+  .recipes-page-header h1,
+  .profile-header h1 {
+    font-size: clamp(36px, 11vw, 52px);
   }
 }
 
+/* Kapeampi kuin otsikko, jotta johdanto rivittyy tiiviiksi kappaleeksi. */
 .hero-description {
-  max-width: 550px;
+  max-width: 440px;
   color: var(--muted);
   font-size: 17px;
   line-height: 1.7;
@@ -378,7 +367,7 @@ h2 {
 }
 
 .hero-card {
-  max-width: 420px;
+  max-width: 580px;
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -411,19 +400,21 @@ h2 {
 }
 
 .nutrition-card-header {
-  align-items: flex-start;
-  margin-bottom: 8px;
+  align-items: center;
+  margin-bottom: 18px;
 }
 
-.nutrition-card-header p {
-  margin-bottom: 5px;
+/* DAILY TARGET pienenä otsikon yläpuolella.
+   .nutrition-card-etuliite tarvitaan, jotta nämä ohittavat myöhemmin tulevat yleiset .card-header-säännöt. */
+.nutrition-card .nutrition-card-header p {
+  margin-bottom: 4px;
   color: var(--green);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
-.nutrition-card-header h3 {
+.nutrition-card .nutrition-card-header h3 {
   margin: 0;
   font-size: 20px;
   font-family: inherit;
@@ -462,11 +453,18 @@ h2 {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 12%, transparent);
 }
 
+/* Rengas vasemmalla, makrorivit oikealla. */
+.nutrition-card-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
 .calorie-ring {
   position: relative;
-  width: 182px;
-  height: 182px;
-  margin: 4px auto 20px;
+  width: 170px;
+  height: 170px;
   display: grid;
   place-items: center;
   filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--green) 16%, transparent));
@@ -504,14 +502,14 @@ h2 {
 }
 
 .ring-orbit-one {
-  top: 9px;
-  right: 44px;
+  top: 8px;
+  right: 41px;
   background: #f0a64a;
 }
 
 .ring-orbit-two {
-  left: 12px;
-  bottom: 48px;
+  left: 11px;
+  bottom: 45px;
   background: #54b97a;
   animation-delay: 1.1s;
 }
@@ -519,8 +517,8 @@ h2 {
 .calorie-ring-content {
   position: relative;
   z-index: 3;
-  width: 142px;
-  height: 142px;
+  width: 132px;
+  height: 132px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -533,7 +531,7 @@ h2 {
 }
 
 .calorie-ring-content strong {
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1;
   letter-spacing: -1.5px;
 }
@@ -549,8 +547,8 @@ h2 {
 
 .calorie-spark {
   position: absolute;
-  top: 18px;
-  right: 23px;
+  top: 16px;
+  right: 21px;
   color: var(--green);
   font-size: 11px;
   animation: sparkle 2.4s ease-in-out infinite;
@@ -702,41 +700,52 @@ h2 {
   background: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
-.home-help {
-  margin-top: 20px;
+/* Avattava ohje (Home ja Meal plan). Sama tyyli molemmilla, vain välit ovat sivukohtaiset. */
+.home-help,
+.meal-plan-help {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
 }
 
-.home-help summary {
+.home-help {
+  margin-bottom: 20px;
+}
+
+.home-help summary,
+.meal-plan-help summary {
   padding: 18px 22px;
   color: var(--text);
   font-weight: 700;
   cursor: pointer;
 }
 
-.home-help[open] summary {
+.home-help[open] summary,
+.meal-plan-help[open] summary {
   border-bottom: 1px solid var(--line);
 }
 
-.home-help-content {
+.home-help-content,
+.meal-plan-help-content {
   padding: 20px 24px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
 }
 
-.home-help-content ol {
+.home-help-content ol,
+.meal-plan-help-content ol {
   margin: 0 0 16px;
   padding-left: 22px;
 }
 
-.home-help-content li + li {
+.home-help-content li + li,
+.meal-plan-help-content li + li {
   margin-top: 8px;
 }
 
-.home-help-content p:last-child {
+.home-help-content p:last-child,
+.meal-plan-help-content p:last-child {
   margin-bottom: 0;
 }
 
@@ -818,7 +827,12 @@ h2 {
 @media (max-width: 560px) {
   .page-shell {
     width: min(100% - 32px, 580px);
-    padding: 42px 0 70px;
+    padding: 24px 0 70px;
+  }
+
+  /* Sama yläväli kuin muiden sivujen otsikkoalueella mobiilissa. */
+  .hero {
+    padding-top: 12px;
   }
 
   .header {
@@ -847,5 +861,16 @@ h2 {
   .content-section,
   .hero-card {
     padding: 22px;
+  }
+
+  /* Kapealla ruudulla rengas makrorivien yläpuolelle keskelle. */
+  .nutrition-card-body {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+  }
+
+  .nutrition-macros {
+    width: 100%;
   }
 }
