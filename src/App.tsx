@@ -11,7 +11,11 @@ import { getProfile } from "./data/profileApi";
 import { getCurrentUser, logout, type AuthUser } from "./data/authApi";
 import { authSessionExpiredEvent } from "./data/apiClient";
 import Auth from "./Auth";
-import { getStreaks, toDateString, type StreakSummary } from "./data/mealPlanApi";
+import {
+  ALL_MEAL_TYPES, getSelections, getStreaks, mealTypeIcons, setEaten, toDateString, type PlanEntry, type StreakSummary,
+} from "./data/mealPlanApi";
+import { useFavourites } from "./useFavourites";
+import { FavouriteButton } from "./WeekPlan";
 import { recordAppUsage } from "./data/appUsageApi";
 
 type Theme = "system" | "light" | "dark";
@@ -173,10 +177,17 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
       });
     return () => { active = false; };
   }, [isSignedIn]);
+
+  // Hakee ateriastreakin uudelleen, kun etusivulla merkitään ateria syödyksi tai syömättömäksi.
+  function refreshStreaks() {
+    getStreaks(toDateString(new Date())).then(setStreaks).catch(() => {});
+  }
+
   return <main className="page-shell">
     <section className="hero"><div className="hero-content"><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
       ? <><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button><button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button></>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
+    {isSignedIn && hasProfile && <TodayMeals navigate={navigate} onEatenChange={refreshStreaks} />}
     <details className="home-help">
       <summary>How the app works</summary>
       <div className="home-help-content">
@@ -198,6 +209,67 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
     </section>}
     {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("calendar")}>Calendar</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>}
   </main>;
+}
+
+// Päivän lisätyt ateriat etusivulla. Vain syöty-täppä ja suosikkisydän, muut toiminnot ovat Meal planissa.
+// Tallennus, haku ja suosikit käyttävät samoja funktioita kuin Meal plan ja Calendar, joten muutokset näkyvät
+// niilläkin. Sivu luodaan uudelleen aina, kun etusivulle palataan, joten Meal planin muutokset näkyvät täällä.
+function TodayMeals({ navigate, onEatenChange }: Navigation & { onEatenChange: () => void }) {
+  const today = toDateString(new Date());
+  // null = ei vielä ladattu
+  const [entries, setEntries] = useState<PlanEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const { favouriteIds, toggleFavourite } = useFavourites(true, setError);
+
+  // getSelections palauttaa vain lisätyt (hyväksytyt) ateriat, ei ehdotuksia.
+  useEffect(() => {
+    let active = true;
+    getSelections(today, today)
+      // Samaan järjestykseen kuin Meal planissa (aamiainen ensin).
+      .then((list) => {
+        if (active) setEntries([...list].sort((a, b) => ALL_MEAL_TYPES.indexOf(a.mealType) - ALL_MEAL_TYPES.indexOf(b.mealType)));
+      })
+      .catch(() => { if (active) setError("Could not load today's meals."); });
+    return () => { active = false; };
+  }, [today]);
+
+  // Täppä vaihtuu heti. Jos tallennus epäonnistuu, muutos perutaan (sama malli kuin Meal planissa).
+  function toggleEaten(entry: PlanEntry) {
+    const eaten = !entry.eaten;
+    const setOne = (value: boolean) => setEntries((list) => list && list.map((e) =>
+      e.mealType === entry.mealType ? { ...e, eaten: value } : e));
+    setError(null);
+    setOne(eaten);
+    setEaten(entry.date, entry.mealType, eaten)
+      .then(onEatenChange)
+      .catch(() => { setOne(!eaten); setError("Could not save the change. Try again."); });
+  }
+
+  return <section className="content-section today-meals" aria-label="Today's meals">
+    <div className="section-heading"><div><p className="section-label">TODAY</p><h2>Today&apos;s meals</h2></div></div>
+    {error && <p className="recipes-message" role="alert">{error}</p>}
+    {entries && entries.length === 0 && <div className="today-meals-empty">
+      <p>No meals added for today yet.</p>
+      <button className="secondary-button" onClick={() => navigate("meal-plan")}>Open meal plan</button>
+    </div>}
+    {entries && entries.map((entry) =>
+      <div className={`today-meal${entry.eaten ? " is-eaten" : ""}`} key={entry.mealType}>
+        <span className="today-meal-icon" aria-hidden="true">{mealTypeIcons[entry.mealType]}</span>
+        <div className="today-meal-info">
+          <small>{entry.mealType}</small>
+          <strong>{entry.meal.name}</strong>
+        </div>
+        <div className="today-meal-actions">
+          <label className="eaten-check">
+            <input type="checkbox" checked={entry.eaten} onChange={() => toggleEaten(entry)}
+              aria-label={`Mark ${entry.meal.name} as eaten`} />
+            <span>Eaten</span>
+          </label>
+          {favouriteIds && <FavouriteButton meal={entry.meal}
+            isFavourite={favouriteIds.has(entry.meal.recipeId)} onToggle={toggleFavourite} />}
+        </div>
+      </div>)}
+  </section>;
 }
 
 function StreakCard({ icon, label, days }: { icon: string; label: string; days: number }) {

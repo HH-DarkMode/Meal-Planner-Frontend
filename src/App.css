@@ -700,6 +700,88 @@ h2 {
   background: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
+/* Etusivun päivän ateriat: rivi per ateria (ikoni, ateriatyyppi ja nimi, täppä ja sydän). */
+.today-meals {
+  margin: 0 0 20px;
+}
+
+.today-meal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.today-meal-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-size: 20px;
+}
+
+/* min-width: 0 antaa pitkän reseptinimen rivittyä eikä levittää riviä ruudun yli. */
+.today-meal-info {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.today-meal-info small {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.today-meal-info strong {
+  font-size: 15px;
+}
+
+/* Syöty ateria näkyy himmeämpänä, kuten Meal planissa vihreä reunus kertoo saman. */
+.today-meal.is-eaten .today-meal-info strong {
+  color: var(--muted);
+}
+
+.today-meal-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Etusivulla Eaten-teksti täpän vieressä eikä sen alla (Meal planin tyyli asettaa sen alle). */
+.today-meal .eaten-check {
+  align-self: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.today-meal .eaten-check span {
+  position: static;
+  transform: none;
+  font-size: 12px;
+}
+
+.today-meals-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.today-meals-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* Avattava ohje (Home ja Meal plan). Sama tyyli molemmilla, vain välit ovat sivukohtaiset. */
 .home-help,
 .meal-plan-help {
@@ -861,6 +943,16 @@ h2 {
   .content-section,
   .hero-card {
     padding: 22px;
+  }
+
+  /* Päivän ateriat: täppä ja sydän nimen alle, jotta pitkä nimi mahtuu. */
+  .today-meal {
+    flex-wrap: wrap;
+  }
+
+  .today-meal-actions {
+    flex-basis: 100%;
+    padding-left: 56px;
   }
 
   /* Kapealla ruudulla rengas makrorivien yläpuolelle keskelle. */
