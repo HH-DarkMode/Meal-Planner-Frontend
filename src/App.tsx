@@ -150,6 +150,18 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
     <section className="hero"><div className="hero-content"><span className="badge">✦ AI MEAL PLANNER</span><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons"><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button>{isSignedIn
       ? <button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button>
       : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
+    <details className="home-help">
+      <summary>How the app works</summary>
+      <div className="home-help-content">
+        <ol>
+          <li><strong>Start with your Profile.</strong> Save your details, nutrition goals, meal count and dietary preferences first. They guide your meal suggestions.</li>
+          <li><strong>Plan meals.</strong> Open Meal plan to get recipe suggestions for each meal and review their ingredients and instructions.</li>
+          <li><strong>Save favourites.</strong> Tap ♡ on a recipe to keep it in My recipes; use the heart menu on Meal plan to choose a saved recipe for a meal.</li>
+        </ol>
+        <p><strong>Nutrition and diets:</strong> recipe suggestions use the recipe database and your profile. Nutrition values come from the recipe data or, when available, Fineli. Fineli food matches also help check dietary preferences.</p>
+        <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. Check the recipe ingredients if a dietary restriction is important.</p>
+      </div>
+    </details>
     <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button></div></section>
   </main>;
 }
