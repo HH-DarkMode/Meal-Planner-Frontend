@@ -137,6 +137,7 @@ function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onTo
   return <header className="header">
     <button type="button" className="logo" onClick={() => navigate("home")} aria-label="Go to home">
       <img className="brand-mark" src={brandLogo} alt="Meal Planner logo" />
+      <span className="brand-name">Meal Planner</span>
     </button>
     <button className="menu-toggle" onClick={onToggleMenu} aria-expanded={isMenuOpen} aria-controls="main-navigation" aria-label={isMenuOpen ? "Close menu" : "Open menu"}><span /><span /><span /></button>
     <nav className={`nav ${isMenuOpen ? "is-open" : ""}`} id="main-navigation" aria-label="Main navigation">{links.map((link) => <button className={`nav-link ${view === link.view ? "active" : ""}`} key={link.view} onClick={() => navigate(link.view)}>{link.label}</button>)}</nav>
@@ -183,7 +184,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
       <StreakCard icon="📅" label="CURRENT APP USE STREAK" days={appUsageStreak.current} />
       <StreakCard icon="⭐" label="BEST APP USE STREAK" days={appUsageStreak.longest} />
     </section>}
-    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button></div></section>}
+    {isSignedIn && <section className="content-section"><div className="section-heading"><div><p className="section-label">QUICK LINKS</p><h2>Everything important in one place</h2><p className="section-subtitle">Open today&apos;s meals, plan your week, or update your goals.</p></div></div><div className="hero-buttons"><button className="secondary-button" onClick={() => navigate("meal-plan")}>Meal plan</button><button className="secondary-button" onClick={() => navigate("my-recipes")}>My recipes</button><button className="secondary-button" onClick={() => navigate("profile")}>Profile</button><button className="secondary-button" onClick={() => navigate("about")}>About us</button></div></section>}
   </main>;
 }
 

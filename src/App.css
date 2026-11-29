@@ -70,40 +70,21 @@ button {
 }
 
 .brand-mark {
-  width: 64px;
-  height: 64px;
+  width: 55px;
+  height: 55px;
   flex-shrink: 0;
   color: var(--green);
   border-radius: 50%;
   object-fit: cover;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1;
-}
-
+/* Sovelluksen nimi logon vieressä: isoilla kirjaimilla ja vihreällä kuten logossa. */
 .brand-name {
-  font-size: 0.62rem;
+  color: var(--green);
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.06em;
-  color: var(--muted);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-.brand-subtitle {
-  margin-top: 4px;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--text);
-}
-
-.logo-icon {
-  font-size: 25px;
 }
 
 .nav {
@@ -201,7 +182,12 @@ button {
   padding: 28px 0 90px;
 }
 
-.badge {
+/* Sivujen merkki (esim. "✦ MEAL PLANNER"). Jokaisella sivulla on oma luokkanimi,
+   mutta tyyli määritellään vain tässä, jotta merkki näyttää samalta joka sivulla. */
+.badge,
+.about-badge,
+.calendar-badge,
+.recipes-badge {
   display: inline-block;
   padding: 8px 12px;
   border-radius: 999px;
@@ -210,6 +196,26 @@ button {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.3px;
+}
+
+/* Sivun nimi otsikon yläpuolella (esim. CALENDAR): pieni ja vihreä. */
+.about-eyebrow,
+.calendar-eyebrow,
+.recipes-eyebrow,
+.profile-label,
+.auth-eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Väli merkin ja sivun nimen välissä. Kirjautumiskortissa ei ole merkkiä, joten siltä väli puuttuu. */
+.about-eyebrow,
+.calendar-eyebrow,
+.recipes-eyebrow,
+.profile-label {
+  margin: 30px 0 0;
 }
 
 .eyebrow {
@@ -230,14 +236,34 @@ h2 {
   font-family: Fraunces, Georgia, serif;
 }
 
-.hero h1 {
+/* Sivun pääotsikko. Fraunces-fontti tulee yllä olevasta h1-säännöstä. */
+.hero h1,
+.about-hero h1,
+.calendar-page-header h1,
+.recipes-page-header h1,
+.profile-header h1 {
   margin: 14px 0 22px;
-  font-size: clamp(48px, 7vw, 80px);
+  font-size: clamp(48px, 7vw, 76px);
   line-height: 0.98;
+  letter-spacing: -0.8px;
 }
 
-.hero h1 span {
+/* Otsikon toinen osa vihreällä, esim. "My <span>calendar.</span>" */
+.hero h1 span,
+.about-hero h1 span,
+.calendar-page-header h1 span,
+.recipes-page-header h1 span {
   color: var(--green);
+}
+
+/* Puhelimella otsikko skaalautuu näytön leveyden mukaan. */
+@media (max-width: 700px) {
+  .hero h1,
+  .about-hero h1,
+  .calendar-page-header h1,
+  .recipes-page-header h1 {
+    font-size: clamp(47px, 14vw, 70px);
+  }
 }
 
 .hero-description {
@@ -315,9 +341,15 @@ h2 {
   color: #fff;
 }
 
-.primary-button:hover {
+.primary-button:hover:not(:disabled) {
   background: var(--green-dark);
   transform: translateY(-2px);
+}
+
+/* Pois käytöstä, esim. tallennuksen aikana: himmeä eikä reagoi hiireen. */
+.primary-button:disabled {
+  opacity: .65;
+  cursor: wait;
 }
 
 .secondary-button {
@@ -629,7 +661,6 @@ h2 {
 }
 
 .card-header,
-.progress-caption,
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -661,58 +692,6 @@ h2 {
   border-radius: 50%;
   background: var(--surface-soft);
   color: var(--green);
-}
-
-.progress {
-  height: 8px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--surface-soft);
-}
-
-.progress-bar {
-  width: 86%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--green);
-}
-
-.progress-caption {
-  margin: 10px 0 28px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.progress-caption strong {
-  color: var(--green);
-}
-
-.nutrition-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.nutrition-grid div {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.nutrition-grid span,
-.nutrition-grid em {
-  color: var(--muted);
-  font-size: 11px;
-  font-style: normal;
-}
-
-.nutrition-grid strong {
-  font-size: 17px;
-}
-
-.nutrition-grid em {
-  color: var(--green);
-  font-size: 10px;
 }
 
 .content-section {
@@ -808,13 +787,11 @@ h2 {
     padding-inline: 16px;
   }
 
+  /* Kapealla näytöllä yläpalkissa ei ole tilaa teksteille, joten näkyy vain logo ja ikonit. */
+  .brand-name,
   .profile-name,
   .theme-button span {
     display: none;
-  }
-
-  .hero h1 {
-    font-size: clamp(47px, 14vw, 70px);
   }
 
   .hero-buttons {
