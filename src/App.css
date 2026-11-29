@@ -414,6 +414,15 @@ h2 {
   letter-spacing: 1.5px;
 }
 
+/* Tyhjän kortin (profiili puuttuu tai ei kirjautunut) yläteksti samannäköiseksi kuin DAILY TARGET. */
+.nutrition-card.is-empty .card-header p {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
 .nutrition-card .nutrition-card-header h3 {
   margin: 0;
   font-size: 20px;

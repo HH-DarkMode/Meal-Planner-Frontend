@@ -32,9 +32,9 @@ function Auth({ onAuthenticated, notice }: AuthProps) {
     <main className="auth-page">
       <section className="auth-card">
         <p className="auth-eyebrow">MEAL PLANNER</p>
-        <h1>{isRegistering ? "Create your account" : "Welcome back"}</h1>
+        <h1>{isRegistering ? "Create your account" : "Sign in"}</h1>
         <p className="auth-description">
-          {isRegistering ? "Save your meal planning profile securely." : "Sign in to access your meal plan and profile."}
+          {isRegistering ? "Save your meal planning profile securely." : "Use your username and password to open your meal plan."}
         </p>
         {notice && <p className="auth-error" role="alert">{notice}</p>}
         <form onSubmit={handleSubmit}>

@@ -79,7 +79,7 @@ test("expired session during profile save asks the user to sign in again", async
   await page.getByRole("button", { name: "Open profile" }).click();
   await page.getByRole("button", { name: "Save changes" }).click();
 
-  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   await expect(page.getByRole("alert")).toHaveText("Your session has expired. Please sign in again.");
 });
 
@@ -117,7 +117,7 @@ test("signed-out user cannot see protected pages and sees them after signing in"
   await expect(page.getByRole("button", { name: "My recipes" })).toHaveCount(0);
 
   await page.getByRole("banner").getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   await page.getByLabel("Username").fill("e2e-user");
   await page.getByLabel("Password").fill("password-123");
   await page.getByRole("button", { name: "Sign in" }).click();
