@@ -83,7 +83,7 @@ test("expired session during profile save asks the user to sign in again", async
   await expect(page.getByRole("alert")).toHaveText("Your session has expired. Please sign in again.");
 });
 
-test("signed-out user sees the home page and signs in to open the meal plan", async ({ page }) => {
+test("signed-out user cannot see protected pages and sees them after signing in", async ({ page }) => {
   await page.route("**/api/auth/me", async (route) => {
     await route.fulfill({ status: 401, body: "" });
   });
@@ -104,16 +104,30 @@ test("signed-out user sees the home page and signs in to open the meal plan", as
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Eat well/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign in / Register" })).toBeVisible();
   await expect(page.getByLabel("Username")).toHaveCount(0);
 
-  // Suojattu näkymä näyttää kirjautumislomakkeen, ja kirjautumisen jälkeen
-  // käyttäjä on sillä sivulla, jota yritti avata.
-  await page.getByRole("navigation").getByRole("button", { name: "Meal plan" }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const navigation = page.getByRole("navigation");
+  await expect(navigation.getByRole("button", { name: "Meal plan" })).toHaveCount(0);
+  await expect(navigation.getByRole("button", { name: "My recipes" })).toHaveCount(0);
+  await expect(navigation.getByRole("button", { name: "Calendar" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open meal plan" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "My recipes" })).toHaveCount(0);
+
+  await page.getByRole("banner").getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
   await page.getByLabel("Username").fill("e2e-user");
   await page.getByLabel("Password").fill("password-123");
   await page.getByRole("button", { name: "Sign in" }).click();
 
   await expect(page.getByRole("button", { name: "Open profile" })).toBeVisible();
-  await expect(page.getByRole("navigation").getByRole("button", { name: "Meal plan" })).toHaveClass(/active/);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(navigation.getByRole("button", { name: "Meal plan" })).toBeVisible();
+  await expect(navigation.getByRole("button", { name: "My recipes" })).toBeVisible();
+  await expect(navigation.getByRole("button", { name: "Calendar" })).toBeVisible();
+  await navigation.getByRole("button", { name: "Meal plan" }).click();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(navigation.getByRole("button", { name: "Meal plan" })).toHaveClass(/active/);
 });

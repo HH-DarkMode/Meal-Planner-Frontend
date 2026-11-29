@@ -4,6 +4,8 @@
 
 Meal Planner on web-sovellus, jonka tarkoituksena on auttaa käyttäjiä suunnittelemaan aterioita, seuraamaan ravitsemustavoitteita ja löytämään henkilökohtaisiin tavoitteisiin sopivia reseptejä.
 
+## Tärkeimmät ominaisuudet
+
 Käyttäjä voi esimerkiksi:
 
 * rekisteröityä ja kirjautua sovellukseen
@@ -12,12 +14,13 @@ Käyttäjä voi esimerkiksi:
 * määrittää ruokavalioon liittyviä rajoitteita
 * ilmoittaa kotona olevia raaka-aineita
 * hakea elintarvikkeita
-* luoda reseptejä
+* luoda tekoälyn avulla reseptejä
 * muodostaa yhden tai useamman päivän meal planin
 * tarkastella aterioiden ravintoarvoja
 * vaihtaa yksittäisen aterian uuteen
 * tarkastella reseptien valmistusohjeita
 * muodostaa ostoslistan viikon meal planin perusteella
+* merkitä suunnitellut ateriat syödyiksi ja seurata ateria- sekä käyttöpäivästreakkeja
 
 ## Backlog
 
@@ -38,9 +41,12 @@ REST API:n Swagger-dokumentaatio: [Swagger UI](https://meal-planner-backend-git-
 * **TypeScript** sovelluslogiikan ja komponenttien tyypitykseen
 * **Vite** kehitys- ja build-työkalu
 * **CSS** sovelluksen tyylittelyyn
+* REST API
 * **Axios** ja **Fetch API** backend-kommunikaatioon
 * **React 19**
 * **React Calendar** kalenterinäkymään
+
+Backendin lähdekoodi on [Meal-Planner-Backend-repositoriossa](https://github.com/HH-DarkMode/Meal-Planner-Backend).
 
 ## Automatisoidut testit
 
@@ -66,12 +72,30 @@ Suorita testit, build ja lint-tyylitarkistus:
 
 ```powershell
 npm test
+npm test -- --coverage
 npm run test:e2e
 npm run build
 npm run lint
 ```
 
 Molempien testitasojen ajaminen on määritetty myös GitHub Actions -CI-workflow'hun push- ja pull request -tapahtumille `main`-haaraan.
+
+Coverage-mittaus 28.11.2026 (frontend- ja backend-luvut ovat erillisiä):
+
+| Testikokonaisuus | Testejä | Rivikattavuus | Haaraumakattavuus |
+|---|---:|---:|---:|
+| Frontend Vitest | 73 | 89,26 % | 85,50 % |
+| Backend JaCoCo | 78 | 80,44 % | 76,11 % |
+
+Backend-testit ja coverage-raportti ajetaan backend-repositoriossa:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd org.jacoco:jacoco-maven-plugin:0.8.14:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.14:report
+```
+
+Mittaus ei kata E2E-testejä koodikattavuuslukuihin. Nykyiset testit menevät
+läpi: 73 Vitest-testiä, 13 Playwright-testiä ja 78 backend-testiä.
 
 ## Tietomallin kuvaus
 
@@ -211,3 +235,7 @@ backendin aiempaan HttpOnly-evästeautentikointiin perustuva toiminta säilyy.
 * **cofitabs** — [GitHub-profiili](https://github.com/cofitabs)
 
 
+## Projektin tila
+
+Sovellusta kehitetään aktiivisesti. README kuvaa nykyisiä frontendin
+ominaisuuksia, teknologioita ja testien ajamista.
