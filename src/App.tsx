@@ -133,6 +133,7 @@ function Header({ view, navigate, themePreference, isDarkTheme, isMenuOpen, onTo
   return <header className="header">
     <button type="button" className="logo" onClick={() => navigate("home")} aria-label="Go to home">
       <img className="brand-mark" src={brandLogo} alt="Meal Planner logo" />
+      <span className="brand-name">Meal Planner</span>
     </button>
     <button className="menu-toggle" onClick={onToggleMenu} aria-expanded={isMenuOpen} aria-controls="main-navigation" aria-label={isMenuOpen ? "Close menu" : "Open menu"}><span /><span /><span /></button>
     <nav className={`nav ${isMenuOpen ? "is-open" : ""}`} id="main-navigation" aria-label="Main navigation">{links.map((link) => <button className={`nav-link ${view === link.view ? "active" : ""}`} key={link.view} onClick={() => navigate(link.view)}>{link.label}</button>)}</nav>

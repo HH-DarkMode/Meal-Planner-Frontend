@@ -232,6 +232,7 @@ function Profile({ profile: initialProfile, onProfileSaved }: { profile: Profile
           <div className="profile-avatar">{initials}</div>
 
           <div>
+            <span className="badge">✦ MEAL PLANNER</span>
             <div className="profile-label">MY PROFILE</div>
             <h1>Hello, {username || "there"}!</h1>
             <p>
@@ -241,7 +242,7 @@ function Profile({ profile: initialProfile, onProfileSaved }: { profile: Profile
         </div>
 
         <div className="save-controls">
-          <button className="save-button" onClick={saveProfile} disabled={isLoading || isSaving}>
+          <button className="primary-button save-button" onClick={saveProfile} disabled={isLoading || isSaving}>
             {isSaving ? "Saving..." : "Save changes"}
           </button>
           {message && <p className="save-message" role="status">{message}</p>}

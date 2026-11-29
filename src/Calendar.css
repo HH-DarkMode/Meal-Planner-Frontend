@@ -11,36 +11,6 @@
   padding: 28px 0 60px;
 }
 
-.calendar-badge {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--surface-soft);
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.calendar-eyebrow {
-  margin: 30px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.calendar-page-header h1 {
-  margin: 14px 0 22px;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(48px, 7vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -0.8px;
-}
-
-.calendar-page-header h1 span {
-  color: var(--green);
-}
-
 .calendar-description {
   max-width: 600px;
   margin: 0;
@@ -372,7 +342,8 @@
   font-size: 13px;
 }
 
-.macro-grid {
+/* Päivän makrot neljänä laatikkona. Oma nimi, jotta Profile-sivun .macro-grid ei vaikuta tähän. */
+.calendar-macro-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
@@ -405,7 +376,7 @@
 }
 
 @media (max-width: 700px) {
-  .macro-grid {
+  .calendar-macro-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -627,10 +598,6 @@
   .calendar-page-header {
     padding-top: 12px;
     padding-bottom: 50px;
-  }
-
-  .calendar-page-header h1 {
-    font-size: clamp(47px, 14vw, 70px);
   }
 
   .calendar-card {

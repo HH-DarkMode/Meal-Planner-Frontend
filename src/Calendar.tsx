@@ -96,7 +96,7 @@ function MacroSummary({ title, subtitle, summary }: {
         {subtitle && <p>{subtitle}</p>}
       </div>
 
-      <div className="macro-grid">
+      <div className="calendar-macro-grid">
         {macroItems.map((item) => (
           <div className="macro-item" key={item.key}>
             <span className="macro-label">{item.label}</span>

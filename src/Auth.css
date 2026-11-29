@@ -1,25 +1,18 @@
+/* Kirjautumis- ja rekisteröitymislomake. Näytetään aina sovelluksen sisällä headerin alla,
+   joten värit tulevat teeman muuttujista (App.css) ja vaihtuvat dark modessa. */
 .auth-page {
-  min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 24px;
-  background: #f6f8f5;
+  padding: 64px 24px;
 }
 
 .auth-card {
   width: min(100%, 420px);
   padding: 40px;
-  border: 1px solid #dbe4dc;
+  border: 1px solid var(--line);
   border-radius: 24px;
-  background: white;
-  box-shadow: 0 18px 50px rgb(23 33 27 / 10%);
-}
-
-.auth-eyebrow {
-  color: #4c9b68;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .auth-card h1 {
@@ -27,7 +20,7 @@
 }
 
 .auth-description {
-  color: #637067;
+  color: var(--muted);
   margin-bottom: 28px;
 }
 
@@ -42,31 +35,23 @@
   box-sizing: border-box;
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #cbd8ce;
+  border: 1px solid var(--line);
   border-radius: 10px;
+  color: var(--text);
+  background: var(--bg);
 }
 
+/* Koko kortin levyinen. Värit ja hover tulevat .primary-button-tyylistä (App.css). */
 .auth-submit {
   width: 100%;
   margin-top: 24px;
-  padding: 13px;
-  border: 0;
-  border-radius: 10px;
-  color: white;
-  background: #317b4b;
-  font-weight: 700;
-}
-
-.auth-submit:disabled {
-  opacity: .65;
-  cursor: wait;
 }
 
 .auth-switch {
   display: block;
   margin: 18px auto 0;
   border: 0;
-  color: #317b4b;
+  color: var(--green);
   background: transparent;
 }
 
@@ -75,31 +60,7 @@
   color: #b42318;
 }
 
-/* Lomake näytetään sovelluksen sisällä headerin alla, joten koko näytön
-   korkeutta ja omaa taustaa ei tarvita. Värit tulevat teeman muuttujista. */
-.app .auth-page {
-  min-height: auto;
-  padding: 64px 24px;
-  background: transparent;
-}
-
-.app .auth-card {
-  border-color: var(--line);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
-.app .auth-description {
-  color: var(--muted);
-}
-
-.app .auth-card input {
-  border-color: var(--line);
-  color: var(--text);
-  background: var(--bg);
-}
-
-.app .auth-eyebrow,
-.app .auth-switch {
-  color: var(--green);
+/* Tummalla taustalla vaaleampi punainen, jotta virheteksti erottuu. */
+.app.dark .auth-error {
+  color: #ef7a6c;
 }
