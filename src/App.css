@@ -702,6 +702,44 @@ h2 {
   background: color-mix(in srgb, var(--surface) 78%, transparent);
 }
 
+.home-help {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.home-help summary {
+  padding: 18px 22px;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-help[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.home-help-content {
+  padding: 20px 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.home-help-content ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.home-help-content li + li {
+  margin-top: 8px;
+}
+
+.home-help-content p:last-child {
+  margin-bottom: 0;
+}
+
 .section-heading {
   align-items: flex-end;
   margin-bottom: 22px;
