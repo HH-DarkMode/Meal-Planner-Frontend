@@ -87,10 +87,6 @@ button {
   text-transform: uppercase;
 }
 
-.logo-icon {
-  font-size: 25px;
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -619,7 +615,6 @@ h2 {
 }
 
 .card-header,
-.progress-caption,
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -650,30 +645,6 @@ h2 {
   height: 30px;
   border-radius: 50%;
   background: var(--surface-soft);
-  color: var(--green);
-}
-
-.progress {
-  height: 8px;
-  overflow: hidden;
-  border-radius: 99px;
-  background: var(--surface-soft);
-}
-
-.progress-bar {
-  width: 86%;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--green);
-}
-
-.progress-caption {
-  margin: 10px 0 28px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.progress-caption strong {
   color: var(--green);
 }
 

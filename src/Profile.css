@@ -361,22 +361,6 @@ select.field-input {
   line-height: 1.5;
 }
 
-.nutrition-editor {
-  margin-top: 20px;
-}
-
-.nutrition-editor-panel {
-  margin-top: 14px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-
-.nutrition-header {
-  padding-bottom: 12px;
-}
-
 .recipe-impact {
   margin-top: 22px;
 }
@@ -399,50 +383,6 @@ select.field-input {
   font-size: 12px;
   font-weight: 600;
 }
-
-.diet-tag.empty {
-  border-color: var(--line);
-  color: var(--muted);
-}
-
-.goal-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.goal-row strong {
-  color: var(--text);
-  font-size: 15px;
-}
-
-.edit-goals-button {
-  width: 100%;
-  margin-top: 23px;
-
-  padding: 17px;
-
-  border: 1px solid var(--line);
-  border-radius: 11px;
-
-  background: transparent;
-  color: var(--text);
-
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.edit-goals-button:hover {
-  background: var(--surface-soft);
-}
-
 
 /* RESPONSIVE */
 

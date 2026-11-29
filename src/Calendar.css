@@ -403,25 +403,6 @@
   margin-bottom: 22px;
 }
 
-.calorie-summary {
-  text-align: right;
-}
-
-.calorie-summary span {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.calorie-summary strong {
-  display: block;
-  margin-top: 5px;
-  color: var(--green);
-  font-size: 20px;
-}
-
 /* Ateriat */
 
 .calendar-meal-list {
@@ -542,24 +523,6 @@
   font-size: 13px;
 }
 
-/* Päivän kokonaiskalorit */
-
-.calendar-daily-total {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.calendar-daily-total strong {
-  color: var(--green);
-  font-size: 16px;
-}
-
 /* Ei aterioita */
 
 .no-meals {
@@ -616,11 +579,6 @@
   .selected-day-heading {
     flex-direction: column;
   }
-
-  .calorie-summary {
-    text-align: left;
-  }
-
   .selected-day-section {
     margin-top: 60px;
   }
