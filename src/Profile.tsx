@@ -232,6 +232,7 @@ function Profile({ profile: initialProfile, onProfileSaved }: { profile: Profile
           <div className="profile-avatar">{initials}</div>
 
           <div>
+            <span className="badge">✦ MEAL PLANNER</span>
             <div className="profile-label">MY PROFILE</div>
             <h1>Hello, {username || "there"}!</h1>
             <p>

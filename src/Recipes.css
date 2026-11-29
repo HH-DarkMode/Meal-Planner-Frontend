@@ -9,36 +9,6 @@
   padding: 28px 0 60px;
 }
 
-.recipes-badge {
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--surface-soft);
-  color: var(--green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-.recipes-eyebrow {
-  margin: 30px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.recipes-page-header h1 {
-  margin: 14px 0 22px;
-  font-family: Fraunces, Georgia, serif;
-  font-size: clamp(48px, 7vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -0.8px;
-}
-
-.recipes-page-header h1 span {
-  color: var(--green);
-}
-
 .recipes-description {
   max-width: 600px;
   margin: 0;
@@ -361,10 +331,6 @@
   .recipes-page-header {
     padding-top: 12px;
     padding-bottom: 50px;
-  }
-
-  .recipes-page-header h1 {
-    font-size: clamp(47px, 14vw, 70px);
   }
 
   .today-recipe-grid,

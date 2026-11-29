@@ -38,19 +38,11 @@
   font-weight: bold;
 }
 
-.profile-label,
 .card-label {
   color: var(--green);
   font-size: 13px;
   font-weight: bold;
   letter-spacing: 2px;
-}
-
-.profile-header h1 {
-  margin: 15px 0 10px;
-  font-family: Georgia, serif;
-  font-size: 52px;
-  line-height: 1;
 }
 
 .profile-header p {
@@ -120,8 +112,6 @@
 
 .card-heading h2 {
   margin: 14px 0 0;
-
-  font-family: Georgia, serif;
   font-size: 34px;
 }
 
