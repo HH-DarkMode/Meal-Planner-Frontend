@@ -213,18 +213,6 @@ function Calendar() {
 
       {/* Calendar */}
       <section className="calendar-section">
-        <div className="calendar-section-heading">
-          <div>
-            <div className="calendar-section-label">MEAL PLAN</div>
-
-            <h2>Meal plan</h2>
-
-            <p className="calendar-section-subtitle">
-              Select a day to see your meals.
-            </p>
-          </div>
-        </div>
-
         <div className="calendar-card">
           <CalendarComponent
             onChange={handleDateChange}
@@ -287,10 +275,6 @@ function Calendar() {
       <section className="selected-day-section">
         <div className="selected-day-heading">
           <div>
-            <div className="calendar-section-label">
-              SELECTED DAY
-            </div>
-
             <h2>
               {selectedDateString === todayString
                 ? "Today"

@@ -1,12 +1,12 @@
 .recipes-page {
   width: min(1180px, calc(100% - 48px));
   margin: auto;
-  padding: 72px 0 96px;
+  padding: 40px 0 96px;
 }
 
 .recipes-page-header {
   max-width: 760px;
-  padding: 28px 0 60px;
+  padding: 28px 0 32px;
 }
 
 .recipes-description {
@@ -19,7 +19,7 @@
 
 /* Ohjeen tyyli on App.css:ssä (.home-help, .meal-plan-help). Tässä vain väli otsikkoalueeseen. */
 .meal-plan-help {
-  margin: -34px 0 36px;
+  margin: 0 0 32px;
 }
 
 .recipes-section {
@@ -195,7 +195,7 @@
 }
 
 .week-section {
-  margin-top: 82px;
+  margin-top: 56px;
 }
 
 .week-grid {
@@ -306,12 +306,12 @@
 @media (max-width: 700px) {
   .recipes-page {
     width: min(100% - 32px, 580px);
-    padding: 42px 0 70px;
+    padding: 24px 0 70px;
   }
 
   .recipes-page-header {
     padding-top: 12px;
-    padding-bottom: 50px;
+    padding-bottom: 32px;
   }
 
   .today-recipe-grid,
@@ -344,7 +344,7 @@
   }
 
   .week-section {
-    margin-top: 60px;
+    margin-top: 40px;
   }
 }
 

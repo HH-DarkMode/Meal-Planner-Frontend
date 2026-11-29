@@ -171,7 +171,7 @@ button {
 .page-shell {
   width: min(1180px, calc(100% - 48px));
   margin: auto;
-  padding: 72px 0 96px;
+  padding: 40px 0 96px;
 }
 
 .hero {
@@ -179,7 +179,7 @@ button {
   grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
   align-items: center;
   gap: clamp(34px, 7vw, 90px);
-  padding: 28px 0 90px;
+  padding: 28px 0 48px;
 }
 
 /* Sivun nimi otsikon yläpuolella (esim. CALENDAR): pieni ja vihreä. */
@@ -815,7 +815,7 @@ h2 {
 @media (max-width: 560px) {
   .page-shell {
     width: min(100% - 32px, 580px);
-    padding: 42px 0 70px;
+    padding: 24px 0 70px;
   }
 
   .header {
