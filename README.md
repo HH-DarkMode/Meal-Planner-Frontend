@@ -23,7 +23,7 @@ Projektin tehtävät ja backlog löytyvät [GitHub Projects -backlogista](https:
 
 ## Tuotantoympäristö
 
-* **Frontend:** [Meal Planner](https://ai-meal-planner-darkmode.onrender.com/)
+* **Frontend:** [Meal Planner](https://mealplanner-ic9o.onrender.com/)
 * **Backend:** [Meal Planner backend](https://meal-planner-backend-git-darkmode-aimealplanner.2.rahtiapp.fi)
 
 ## Swagger-dokumentaatio
