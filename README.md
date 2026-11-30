@@ -1,8 +1,8 @@
-# Meal Planner – Frontend
+# MOST Meal Planner – Frontend
 
 [![Frontend CI](https://github.com/HH-DarkMode/Meal-Planner-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/HH-DarkMode/Meal-Planner-Frontend/actions/workflows/ci.yml)
 
-Meal Planner on web-sovellus, jonka tarkoituksena on auttaa käyttäjiä suunnittelemaan aterioita, seuraamaan ravitsemustavoitteita ja löytämään henkilökohtaisiin tavoitteisiin sopivia reseptejä.
+MOST Meal Planner on web-sovellus, jonka tarkoituksena on auttaa käyttäjiä suunnittelemaan aterioita, seuraamaan ravitsemustavoitteita ja löytämään henkilökohtaisiin tavoitteisiin sopivia reseptejä.
 
 ## Tärkeimmät ominaisuudet
 
