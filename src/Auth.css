@@ -10,7 +10,7 @@
   width: min(100%, 420px);
   padding: 40px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }

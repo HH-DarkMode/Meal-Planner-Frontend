@@ -22,7 +22,14 @@ function Auth({ onAuthenticated, notice }: AuthProps) {
       const user = isRegistering ? await register(username, password) : await login(username, password);
       if (user) onAuthenticated(user);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Authentication failed");
+      // fetch heittää TypeErrorin, kun palvelimeen ei saada yhteyttä (verkko poikki, backend alhaalla tai
+      // käynnistymässä). Selaimet antavat sille eri teknisen tekstin (Safari "Load failed", Chrome
+      // "Failed to fetch"), joten näytetään kaikille sama selkeä viesti.
+      if (requestError instanceof TypeError) {
+        setError("Could not connect to Meal Planner. Check your internet connection and try again in a moment.");
+      } else {
+        setError(requestError instanceof Error ? requestError.message : "Authentication failed");
+      }
     } finally {
       setIsSubmitting(false);
     }

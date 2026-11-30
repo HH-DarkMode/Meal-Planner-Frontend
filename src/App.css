@@ -370,7 +370,7 @@ h2 {
   max-width: 580px;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }

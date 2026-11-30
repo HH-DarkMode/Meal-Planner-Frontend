@@ -85,7 +85,7 @@
 .profile-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 16px;
   padding: 40px;
   min-height: 400px;
 }
@@ -99,7 +99,7 @@
 
 .card-heading h2 {
   margin: 14px 0 0;
-  font-size: 34px;
+  font-size: 31px;
 }
 
 .card-icon {

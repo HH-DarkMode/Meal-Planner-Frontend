@@ -64,7 +64,7 @@
 .contact-copy h2 {
   margin: 12px 0 10px;
   font-family: Fraunces, Georgia, serif;
-  font-size: 38px;
+  font-size: 31px;
 }
 
 .contact-form {
@@ -120,11 +120,5 @@
 
   .contact-section {
     margin-top: 40px;
-  }
-}
-
-@media (max-width: 420px) {
-  .contact-copy h2 {
-    font-size: 32px;
   }
 }

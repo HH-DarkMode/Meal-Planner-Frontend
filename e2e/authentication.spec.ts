@@ -131,3 +131,19 @@ test("signed-out user cannot see protected pages and sees them after signing in"
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(navigation.getByRole("button", { name: "Meal plan" })).toHaveClass(/active/);
 });
+
+test("sign in shows a clear message when the server cannot be reached", async ({ page }) => {
+  // Kirjautumaton käyttäjä, ja kirjautumispyyntö katkeaa ilman vastausta (kuten verkon tai backendin ollessa poissa).
+  await page.route("**/api/auth/me", (route) => route.fulfill({ status: 403, body: "" }));
+  await page.route("**/api/auth/login", (route) => route.abort("failed"));
+
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("button", { name: "Sign in" }).click();
+  await page.getByLabel("Username").fill("e2e-user");
+  await page.getByLabel("Password").fill("password-123");
+  await page.getByRole("button", { name: "Sign in" }).click();
+
+  // Selaimen tekninen virheteksti (esim. "Failed to fetch") korvataan käyttäjälle ymmärrettävällä viestillä.
+  await expect(page.getByRole("alert")).toHaveText(
+    "Could not connect to Meal Planner. Check your internet connection and try again in a moment.");
+});
