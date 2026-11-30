@@ -17,7 +17,7 @@ export const mealTypeIcons: Record<MealType, string> = {
   Snack: "🍎",
   Dinner: "🍝",
   "Evening snack": "🥜",
-  Supper: "🥛",
+  Supper: "🥪",
   "Late snack": "🍵",
 };
 

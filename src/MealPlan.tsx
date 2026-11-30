@@ -135,7 +135,8 @@ function MealPlan({ profile }: { profile: ProfileData | null }) {
           <li><strong>Change a suggestion.</strong> Use ↻ before accepting it. Open the arrow to read the recipe, or use ♥▾ to choose a saved favourite.</li>
           <li><strong>Track what you eat.</strong> Mark an accepted meal as <em>Eaten</em> after you have eaten it. This option is available for today&apos;s accepted meals.</li>
         </ol>
-        <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. 🌱 <strong>Vegan swap</strong> points out ingredients for which a plant-based substitute may work. Check the recipe ingredients if a dietary restriction is important.</p>
+        <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. Check the recipe ingredients if a dietary restriction is important.</p>
+        <p>🌱 <strong>Vegan swap</strong> points out ingredients for which a plant-based substitute may work.</p>
         <p>Use <em>Previous</em> and <em>Next</em> to browse other weeks. A day can be accepted all at once, but meals must be removed individually.</p>
       </div>
     </details>

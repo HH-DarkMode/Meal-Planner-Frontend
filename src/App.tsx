@@ -186,7 +186,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
   return <main className="page-shell">
     <section className="hero"><div className="hero-content"><p className="eyebrow">Welcome to smarter planning</p><h1>Eat well.<br /><span>Feel better.</span></h1><p className="hero-description">Plan meals that fit your routine, track your nutrition, and make healthy choices easier every day.</p><div className="hero-buttons">{isSignedIn
       ? <><button className="primary-button" onClick={() => navigate("meal-plan")}>✦ Open meal plan</button><button className="secondary-button" onClick={() => navigate("profile")}>{hasProfile ? "Edit profile" : "Complete profile"}</button></>
-      : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} /></section>
+      : <button className="secondary-button" onClick={() => navigate("sign-in")}>Sign in / Register</button>}</div><div className="hero-note"><span className="status-dot" /> {note}</div></div><NutritionCard profile={profile} isSignedIn={isSignedIn} /></section>
     {isSignedIn && hasProfile && <TodayMeals navigate={navigate} onEatenChange={refreshStreaks} />}
     <details className="home-help">
       <summary>How the app works</summary>
@@ -198,6 +198,7 @@ function Home({ navigate, profile, isSignedIn }: Navigation & { profile: Profile
         </ol>
         <p><strong>Nutrition and diets:</strong> recipe suggestions use the recipe database and your profile. Nutrition values come from the recipe data or, when available, Fineli. Fineli food matches also help check dietary preferences.</p>
         <p>⚠ <strong>Diet not guaranteed</strong> means some ingredients could not be matched. Check the recipe ingredients if a dietary restriction is important.</p>
+        <p>🌱 <strong>Vegan swap</strong> points out ingredients for which a plant-based substitute may work.</p>
       </div>
     </details>
     {isSignedIn && streakError && <p className="recipes-message" role="alert">{streakError}</p>}
@@ -279,7 +280,11 @@ function StreakCard({ icon, label, days }: { icon: string; label: string; days: 
   </div>;
 }
 
-function NutritionCard({ profile }: { profile: ProfileData | null }) {
+function NutritionCard({ profile, isSignedIn }: { profile: ProfileData | null; isSignedIn: boolean }) {
+  // Kirjautumaton käyttäjä: kutsu aloittamaan, koska profiilia ei voi vielä täyttää.
+  if (!isSignedIn) {
+    return <div className="hero-card nutrition-card is-empty"><div className="card-header"><div><p>Nutrition goals</p><h3>Your plan starts here</h3></div><span className="check">✦</span></div><p className="card-empty-state">Sign in or create a free account to set your calorie and macro goals and get meal ideas that fit your day.</p></div>;
+  }
   if (!profile || !isProfileComplete(profile)) {
     return <div className="hero-card nutrition-card is-empty"><div className="card-header"><div><p>Nutrition goals</p><h3>Not set yet</h3></div><span className="check">＋</span></div><p className="card-empty-state">Complete and save your profile to see your calorie and macro goals here.</p></div>;
   }

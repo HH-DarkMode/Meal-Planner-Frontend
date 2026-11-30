@@ -61,7 +61,7 @@
   gap: 16px;
   padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -207,7 +207,7 @@
 .week-day-card {
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -385,7 +385,7 @@
 .recipe-warning {
   margin: 8px 0 0;
   color: #b7791f;
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 /* Ateriatyyppi, jolle ei löytynyt sopivaa reseptiä */
@@ -425,7 +425,7 @@
   gap: 20px;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--surface);
 }
 
@@ -572,7 +572,7 @@
 .recipe-vegan-swap {
   margin: 8px 0 0;
   color: var(--green);
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 .week-accept-all {
