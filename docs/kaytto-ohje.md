@@ -1,4 +1,4 @@
-# AI Meal Plannerin käyttöohje
+# MOST Meal Plannerin käyttöohje
 
 ## Aloita profiilista
 
