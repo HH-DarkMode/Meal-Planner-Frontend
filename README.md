@@ -159,7 +159,7 @@ Lisätietoja lisenssin ehdoista löytyy [LICENSE](LICENSE)-tiedostosta.
 
 ## Käyttöohje
 
-Katso käyttäjille tarkoitettu [AI Meal Plannerin käyttöohje](docs/kaytto-ohje.md).
+Katso käyttäjille tarkoitettu [MOST Meal Plannerin käyttöohje](docs/kaytto-ohje.md).
 
 ## Käyttöliittymä
 
@@ -224,5 +224,5 @@ backendin aiempaan HttpOnly-evästeautentikointiin perustuva toiminta säilyy.
 
 ## Projektin tila
 
-Sovellusta kehitetään aktiivisesti. README kuvaa nykyisiä frontendin
-ominaisuuksia, teknologioita ja testien ajamista.
+Sovelluksesta on julkaistu viimeisin versio ma 30.11.2026. 
+README kuvaa nykyisiä frontendin ominaisuuksia, teknologioita ja testien ajamista.
