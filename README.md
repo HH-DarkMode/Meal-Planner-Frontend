@@ -159,7 +159,7 @@ Lisätietoja lisenssin ehdoista löytyy [LICENSE](LICENSE)-tiedostosta.
 
 ## Käyttöohje
 
-Katso käyttäjille tarkoitettu [AI Meal Plannerin käyttöohje](docs/kaytto-ohje.md).
+Katso käyttäjille tarkoitettu [MOST Meal Plannerin käyttöohje](docs/kaytto-ohje.md).
 
 ## Käyttöliittymä
 
